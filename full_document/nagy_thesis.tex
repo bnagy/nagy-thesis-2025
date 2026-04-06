@@ -1,0 +1,94 @@
+\documentclass[lw,11pt,twoside,filled,openright]{uantwerpenphdthesis}
+\usepackage{import}
+\import{preamble/}{type}
+\import{preamble/}{packages}
+\import{preamble/}{bib}
+\import{preamble/}{hyperref}
+
+% Freeze the date so recompilation matches the original thesis_ua.pdf
+\day=8 \month=9 \year=2025
+
+% Advance to the next verso (even/left) page so that the following
+% \chapter automatically opens on the facing recto (odd/right) page.
+\newcommand{\cleartoverso}{%
+    \clearpage
+    \ifodd\value{page}\hbox{}\thispagestyle{empty}\newpage\fi
+}
+
+\begin{document}
+    % We need to import this after \begin so we have access to the texorpdfstring macro
+    \import{preamble/}{thesis_info}
+
+    \frontmatter
+
+    \maketitle
+
+    \cleardoublepage
+    \subfile{preamble/declaration}
+    \clearpage
+    \subfile{preamble/plagiarism}
+    \clearpage
+  
+    \subfile{preamble/summary_en.tex}
+    \cleardoublepage
+    \subfile{preamble/summary_pl.tex}
+    \cleardoublepage
+    \subfile{preamble/summary_nl.tex}
+    \cleardoublepage
+
+    { \hypersetup{hidelinks} \tableofcontents }
+    { \hypersetup{hidelinks} \listoffigures }
+
+    \mainmatter
+ 
+    \subfile{intro/intro.tex}
+    \begin{refsection}
+        \cleartoverso
+        \subfile{heroides/authorship}
+        \subfile{heroides/es_onecol}
+    \end{refsection}
+
+    \begin{refsection}
+        \cleartoverso
+        \subfile{bdi/authorship}
+        \subfile{bdi/main.tex}
+        \clearpage
+    \end{refsection}
+
+    \begin{refsection}
+        \cleartoverso
+        \subfile{fail/authorship}
+        \subfile{fail/fail.tex}
+    \end{refsection}
+
+     \begin{refsection}
+        \cleartoverso
+        \subfile{syntax/authorship}
+        \subfile{syntax/syntax.tex}
+    \end{refsection}
+
+    \begin{refsection}
+        \cleartoverso
+        \subfile{metronome/authorship}
+        \subfile{metronome/metronome.tex}
+    \end{refsection}
+    
+    \begin{refsection}
+        \cleartoverso
+        \subfile{nux/authorship}
+        \subfile{nux/nux}
+    \end{refsection}
+
+    \clearpage
+    \subfile{conclusion/conclusion.tex}
+
+    \backmatter
+    % intentionally blank pages before final page
+    \clearpage
+    \thispagestyle{empty}\mbox{}\clearpage
+    \thispagestyle{empty}\mbox{}\clearpage
+
+    \makefinalpage
+
+\end{document}
+

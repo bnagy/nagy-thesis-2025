@@ -1,0 +1,88 @@
+\documentclass[../nagy_thesis.tex]{subfiles}
+
+\begin{document}
+
+\pagestyle{empty}
+\chapter*{Summary}
+
+This dissertation attempts a systematic investigation of the potential for non-lexical features to
+improve the results of computational stylometry when applied to classical Latin verse. As well as
+the traditional application of stylometry to questions of authorship, some areas of
+investigation show potential for use in comparative literary analysis, cultural evolution, and
+general literary criticism. The research presented is grounded mainly in techniques developed by the
+Computational Stylistics Group over many years, in particular the works of Maciej Eder, Mike
+Kestemont, Jan Rybicki, and others; loosely centred, perhaps, around the influential computer
+program \emph{stylo}. \emph{Stylo} has been used in countless studies by dozens of scholars: the
+general application of distance measures, in particular beginning with Burrow's Delta, to word
+frequency vectors is the foundation of modern stylometry. When dealing with lexical / morphological
+style, it is generally accepted that for highly inflected languages, like Latin,
+character $n$-grams offer more statistical power than word frequencies.%
+%
+\footnote{On this see e.g. \fullcite{kestemont2014function} with references.}
+%
+ Where the present study
+diverges is in the application of stylometry to verse, rather than prose. 
+
+Previous research by the author had already established that the metrical features of Latin
+hexameter poetry are as powerful %
+%
+\footnote{In the statistical sense, in other words ``more likely to be able to detect a
+    statistical difference if one exists''.}
+%
+as `lexico-grammatical' features (operationalized as character $n$-grams), and in fact are probably
+more so. The potential for further advances resulted in a project, funded by Poland's National Science Centre (Grant
+2020/39/O/HS2/02931), directed by prof. dr hab. Maciej Eder as PI. The main goal of that project,
+in which I participated as a doctoral student, and thus the main research aim of this thesis, is to
+extend that field of research. The only restriction, given that lexical features are commonly
+studied and non-lexical ones had showed special potential for verse, was that all new approaches
+should avoid lexical features. The choice to produce two studies that contributed to open authorship
+questions in classical Latin verse seemed sensible, both as a way to demonstrate the utility of the
+new approaches on real problems as well as to bring them to the attention of other scholars, aiming
+to enable advances through scientific discussion and collaboration.
+
+The thesis comprises a series of unmodified articles. The core works are a pair of authorship
+verification results (Chapters \ref{chap:es} \& \ref{chap:nux}). The first paper reinforces the
+current view that the \emph{Epistula Sapphus}, commonly known as Ovid's \emph{Heroides} 15, as well
+as the `Double' \emph{Heroides} (letters 16--21) are genuine Ovidian works. This case has been
+well-argued in modern scholarship, but the application of up-to-date computational techniques had
+not yet been done. The more surprising (and hence perhaps more significant) result concerns the poem
+known as \emph{Nux} or \emph{De Nuce}, which was until modern times known as a genuine Ovidian work;
+later, the scholarly consensus changed and it is now considered by most to be pseduo-epigraphical.
+The application here of computational stylometry, relying heavily on new techniques developed during
+this research, has produced new evidence suggesting once again that it is almost certainly a genuine
+exilic poem by Ovid. These two studies rely on methods previously published by the author, with the
+addition of a new general method in stylometry that extends the well known method of General
+Imposters. Since this new method is novel, it was produced as a full paper for CHR 2024 (Chapter
+\ref{chap:bdi}), and was thus able to benefit from peer review during the submission process as well
+as insightful discussion with colleagues during the conference.
+
+The remaining papers are more experimental in nature. Unable to ignore the potential and popularity
+of Deep Learning, I tried to use the interpretability of attention maps to see if CNNs would
+highlight stylistic facets of authors' style in a way that would enhance our (human) understanding
+(Chapter \ref{chap:fail}). This was not very effective. Although the Deep Learning classifiers were
+accurate (slightly more so than my usual statistical machine-learning approaches, but not so
+infallible as to be compelling) the methods I used did not produce interpretable results---or at
+least I could not interpret them. The approach now dubbed `metronome' (Chapter \ref{chap:metronome})
+began as an attempt to use `bottom up' metrical analysis as a stylometric feature space. In other
+words, rather than using the vocabulary and theoretical framework that has emerged from traditional
+metrics and philology (caesurae, diaeresis, foot patterns, and so forth) the verse would be analysed
+simply as a collection of strong and weak positions, word-breaks, and line-breaks. By discarding our
+pre-conceived ideas of the conventions of dactylic verse, perhaps `the statistics would just work'
+and we would discover some useful stylistic signal. Although that signal does exist, the results
+were not as strong as my existing techniques for metre. Serendipitously, the technique instead
+showed intriguing potential as a comparative tool, which will be a matter for future work.
+Restricted to classical verse, the metronome technique is the most capable of dealing with any
+meter, and is useful for revealing, e.g., changes in a formal metrical scheme over time, or
+relations between schemes---an example of this is presented as a case study in that chapter.
+Finally, in Chapter \ref{chap:syntax}, I explore the potential of syntactical features. As expected,
+they are less useful as features for authorship attribution than the existing work on prose would
+suggest. However, I demonstrate that in some cases they have good potential as a tool to support
+critical literary analysis or comparative study, which seems useful.
+
+So, in summary, this thesis collects the \emph{varia} of four years of focused research. Some
+approaches worked well, some were unsuccessful and stand here as warnings like the legs of
+Ozymandias. In so far as this document makes a single, concerted argument, it is that ``poetry
+cannot be treated like prose'', no matter how methodologically tempting that may be as a
+simplifying assumption. But much more about that in the Introduction.
+
+\end{document}

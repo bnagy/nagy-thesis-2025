@@ -1,0 +1,104 @@
+\documentclass[../nagy_thesis.tex]{subfiles}
+
+\begin{document}
+
+\thispagestyle{empty}
+\chapter*{Samenvatting}
+
+% {\noindent%
+%     \huge{\textbf{\textsf{Samenvatting}}}
+% }
+
+% \noindent%
+% \setcounter{footnote}{0} 
+
+Dit proefschrift rapporteert een systematisch onderzoek naar het potentieel van niet-lexicale
+kenmerken om de resultaten van computationele stilometrie te verbeteren wanneer deze wordt toegepast
+op klassieke Latijnse poëzie. Naast de traditionele toepassing van stilometrie op vragen inzake
+auteurschap, zijn sommige toepassingen beloftevol voor vergelijkende literaire
+analyse, culturele evolutie en algemene literaire kritiek. Het gepresenteerde onderzoek is
+voornamelijk gebaseerd op technieken die in de loop van vele jaren zijn ontwikkeld door de
+Computational Stylistics Group, in het bijzonder het werk van Maciej Eder, Mike Kestemont, Jan
+Rybicki en anderen, dat werd uitgevoerd in de schoot van het invloedrijke computerprogramma
+\emph{stylo}. \emph{Stylo} is gebruikt in talloze studies door tientallen wetenschappers: de
+algemene toepassing van afstandsmetrieken, in het bijzonder Burrow's Delta, op
+woordfrequentievectoren vormt de basis van de moderne stilometrie. Bij lexicale/morfologische
+stijlanalyse wordt algemeen aanvaard dat voor sterk vervoegde talen, zoals het Latijn,
+$n$-grammen van letters meer statistische kracht bieden dan woordfrequenties.%
+%
+\footnote{Zie hiervoor bijvoorbeeld \fullcite{kestemont2014function} met referenties.}
+% 
+Waar de huidige studie afwijkt, is in de toepassing van stilometrie op poëzie in plaats van proza.
+
+Eerder onderzoek door de auteur had al aangetoond dat de metrische kenmerken van Latijnse
+hexameterpoëzie even krachtig zijn %
+%
+\footnote{ In statistische zin, met andere woorden ``meer kans om een
+    statistisch verschil te detecteren als dat er is''.}
+%
+als ‘lexico-grammaticale’ kenmerken (geoperationaliseerd als karakter $n$-grams), en waarschijnlijk
+zelfs nog krachtiger. Het potentieel voor verdere vooruitgang resulteerde in een project,
+gefinancierd door het Poolse Nationaal Centrum voor Wetenschap (subsidie 2020/39/O/HS2/02931), onder
+leiding van prof. dr. Maciej Eder als promotor. Het belangrijkste doel van dat project, waaraan ik
+als doctoraatsstudent heb deelgenomen, en dus ook het belangrijkste onderzoeksdoel van dit
+proefschrift, is om dat onderzoeksgebied uit te breiden. De enige beperking, gezien het feit dat
+lexicale kenmerken vaak worden bestudeerd en niet-lexicale kenmerken een bijzonder potentieel voor
+verzenanalyse hebben getoond, was dat alle nieuwe benaderingen lexicale kenmerken moesten vermijden.
+De keuze om twee studies uit te voeren die bijdroegen aan auteurschapskwesties in klassieke Latijnse
+poëzie leek verstandig, zowel om het nut van de nieuwe benaderingen op bestaande problemen aan te
+tonen als om ze onder de aandacht van andere wetenschappers te brengen, met als doel vooruitgang
+mogelijk te maken door middel van wetenschappelijke discussie en samenwerking.
+
+Het proefschrift bestaat uit een reeks op zichzelf staande artikelen, die eerder soms al eerder
+werden gepubliceerd en in dat geval ongewijzigd zijn. De kern wordt gevormd door twee studies op het
+gebied van auteurschapverificatie (hoofdstukken \ref{chap:es} \& \ref{chap:nux}). Het eerste artikel
+versterkt de ‘huidige’ opvatting dat de \emph{Epistula Sapphus}, algemeen bekend als Ovidius'
+\emph{Heroides} 15, evenals de `Dubbele' \emph{Heroides} (brieven 16-21) authentieke werken van
+Ovidius zijn. Dit standpunt is goed onderbouwd in de moderne wetenschap, maar moderne computationele
+technieken werden nog niet toegepast. Het meer verrassende (en daarom misschien wel meer
+belangrijke) resultaat betreft het gedicht dat bekend staat als \emph{Nux} of \emph{De Nuce}, dat
+tot in de moderne tijd bekend stond als een authentiek werk van Ovidius. De wetenschappelijke
+consensus is echter herzien en het werk wordt nu meestal beschouwd als pseudo-epigrafisch. De
+toepassing van computationele stilometrie, die sterk leunt op nieuwe technieken die tijdens dit
+onderzoek zijn ontwikkeld, heeft nieuw bewijs opgeleverd dat opnieuw suggereert dat het vrijwel
+zeker een authentiek ballingschapsgedicht van Ovidius is. Deze twee studies zijn gebaseerd op eerder
+door de auteur gepubliceerde methoden, met de toevoeging van een nieuwe algemene methode in
+stilometrie die de bekende methode van \emph{General Imposters} uitbreidt. Aangezien deze methode
+nieuw is, werd ze als een volledig artikel voor CHR 2024 (hoofdstuk \ref{chap:bdi}) uitgewerkt en
+kon dit onderzoek dus al profiteren van peer review en een verhelderende discussie met collega's
+tijdens de conferentie.
+
+De overige artikelen zijn meer experimenteel van aard. Omdat ik het potentieel en de populariteit
+van deep learning niet kon negeren, heb ik geprobeerd om de interpreteerbaarheid van
+`aandachtskaarten' (\emph{attention maps}) te gebruiken om te verifiëren of CNN's stilistische
+facetten van de stijl van auteurs konden visualiseren op een manier die ons (menselijk) begrip zou verbeteren (hoofdstuk
+\ref{chap:fail}). Dit was niet erg effectief. Hoewel de Deep Learning-classificatiesystemen nauwkeurig
+waren (iets nauwkeuriger dan mijn gebruikelijke statistische machine learning-benaderingen, maar ook
+niet zo onfeilbaar dat ze erg overtuigend waren), leverden de methoden die ik gebruikte geen
+interpreteerbare resultaten op – of althans, ik kon ze niet interpreteren. De benadering die hier
+\emph{metronome} wordt genoemd (hoofdstuk \ref{chap:metronome}) begon als een poging om data-gedreven,
+metrische analyse te gebruiken als een stilometrische kenmerkruimte. Met andere woorden, in plaats
+van het vocabulaire en theoretische kader te gebruiken dat voortkomt uit de traditionele metriek en
+filologie (\emph{caesurae}, \emph{diaeresis}, voetpatronen, enzovoort), zou het vers eenvoudigweg worden
+geanalyseerd als een verzameling sterke en zwakke posities, woordafbrekingen en regeleinden. Door
+onze vooropgezette ideeën over de conventies van dactylische verzen los te laten, zouden de voornoemde
+statistieken misschien `gewoon werken’ en zouden we, mogelijk, een nuttig stilistisch signaal ontdekken. Hoewel
+dat signaal wel degelijk bestaat, waren de resultaten niet zo sterk als de metrische technieken
+die ik eerder ontwikkelde. Toevallig bleek de techniek wél een intrigerend potentieel te hebben als
+vergelijkingsinstrument, wat een voorwerp van toekomstig onderzoek zal zijn. Beperkt tot klassieke
+verzen, is de metronoomtechniek het meest geschikt voor élk metrum-type en is ze nuttig om
+bijvoorbeeld veranderingen in een formeel metrisch schema in de loop van de tijd of relaties tussen
+schema's aan het licht te brengen – een voorbeeld hiervan wordt als gevalstudie in dat hoofdstuk
+gepresenteerd. Ten slotte onderzoek ik in hoofdstuk \ref{chap:syntax} het potentieel van
+syntactische kenmerken. Zoals verwacht zijn deze minder bruikbaar als kenmerken voor
+auteurschapattributie dan het bestaande werk over proza zou suggereren. Ik laat echter zien dat ze
+in sommige gevallen een potentieel hebben als hulpmiddel ter ondersteuning van kritische
+literaire analyse of vergelijkende studie, wat nuttig lijkt.
+
+Samenvattend verzamelt dit proefschrift dus de \emph{varia} van vier jaar gericht onderzoek. Sommige
+benaderingen werkten goed, andere waren niet succesvol en staan hier als waarschuwingen, zoals de
+benen van Ozymandias. Voor zover dit document één enkel, samenhangend argument bevat, is dat "poëzie
+niet als proza kan worden behandeld", hoe methodologisch verleidelijk dat ook mag zijn als
+vereenvoudigende aanname. Maar daarover meer in de Inleiding.
+
+\end{document}

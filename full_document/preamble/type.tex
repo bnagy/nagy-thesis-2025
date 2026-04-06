@@ -1,0 +1,58 @@
+\usepackage{libertinus}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+
+% \usepackage[frozencache,cachedir=bdi/_minted-bdi]{minted}
+\usepackage[cachedir=_minted]{minted}
+\setminted{breaklines=true}
+
+\usepackage[english]{babel} % sets up english hyphenation
+
+\usepackage[%
+	protrusion=true,
+	expansion=true,
+	babel=true,
+	final
+	]{microtype}  %% load after babel
+
+\linespread{1.05} % Definition of the linespread
+\sloppy %% TODO: move to fussy
+\newcommand{\squeezeup}{\vspace{-2.5mm}}
+
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\titlespacing{\section}{0pt}{*2}{*1.3}
+\titlespacing{\subsection}{0pt}{*2}{*1}
+
+
+% space between section number and title is usually a quad, let's tighten it up
+\makeatletter
+\renewcommand*{\@seccntformat}[1]{\csname the#1\endcsname\hspace{1ex}}
+\makeatother
+
+%% in the class file
+%\setlength{\parindent}{0pt}
+%\addtolength{\parskip}{0.75\baselineskip}
+
+\makeatletter
+\newcommand{\authheading}{%
+	\@ifstar{\authheadingStar}{\authheadingNoStar}}
+\makeatother
+
+% probably should just use chapter* but without enforcing openright or sthg
+\newcommand{\authheadingStar}[1]{%
+\vspace*{3cm}
+{\noindent\LARGE{\bfseries{\sffamily\textcolor{darkgray}{#1}}}}\newline%
+\vspace*{2cm}
+}
+
+\newcommand{\authheadingNoStar}[1]{%
+\vspace*{3cm}
+{\noindent\LARGE{\bfseries{\sffamily\textcolor{darkgray}{Authorship and Publication}}}}\newline%
+\newline\vspace*{0.5ex}%
+{\noindent\Large{\bfseries{\itshape #1}}}
+\vspace*{1.3cm}
+}
+

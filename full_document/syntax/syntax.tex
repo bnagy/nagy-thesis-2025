@@ -1,0 +1,441 @@
+
+\documentclass[../nagy_thesis.tex]{subfiles}
+
+\begin{document}
+\chapter{Reading syntactic style in classical Latin literature}
+\label{chap:syntax}
+\section*{Abstract}
+    Modern literary scholars now take for granted the ability to find specific words, phrases, and
+    forms across the entire classical corpus with a few clicks instead of a trip to the hefty
+    concordances, and this ease of access is a great aid to close reading. While the idea of
+    recovering authorial intent is...complicated, these comparisons enrich our understanding (as
+    readers) of the possible meaning(s) with \textit{context}. The main contribution of this paper
+    is to apply methods to syntactic features that are specifically designed to extract feature
+    importances, and focus on interpretability. Rather than working with high-dimensional vector
+    distances, I apply classifiers (to learn to differentiate authors) and then explain the models
+    that the classifiers construct using Shapley Values. This method of model interpretation is
+    popular in several fields, particularly in settings where its game-theoretic fairness guarantees
+    are advantageous. In the present study, I demonstrate the potential of this interpretive
+    approach on some aspects of the poetic style of Ovid. The technique shows the potential for
+    research-guided comparative analysis of syntax as a basis for a kind of `close distant reading'.
+
+\section{Introduction}
+
+
+\section{Method}
+\subsection{General Approach}
+\begin{figure}
+  \caption{UMAP clustering of 25-sentence chunks, six authors. }
+  \label{syntax:fig:umap}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/umap-crop.pdf}
+\end{figure}
+
+\begin{figure}
+  \caption{UMAP clustering of 25-sentence chunks, with subplots by author. }
+  \label{syntax:fig:umap_authors}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/umap_authors-crop.pdf}
+\end{figure}
+Previous work has demonstrated the potential of syntactic features for authorship attribution
+\parencite{gorman2022universal}, achieving strong performance on very short texts in a cross-linguistic
+setting. This tells us, in essence, that the authorial `stylome' extends also to syntactic choices.
+In this paper, the goal is not to classify, but to explore the potential of the syntactic feature
+universe for qualitative literary analysis. The approach (towards which this is only a first step)
+might be considered `close distant reading'. Gorman's  work begins to explore this potential: ``in
+our German corpus the work with the greatest mean distance to all the others is Arthur Achleitner’s
+Im grünen Tann (1897?). One of the strongest differentiae is the author’s marked preference for
+verbs in the Present Indicative Active 3rd-person Singular. [\textellipsis] we might formulate,
+perhaps for our students, a “thumbnail” outline of Achleitner’s stylistic quirks: he loves liebt and
+hates liebte; loves der, die, das and hates er, sie, es.'' \parencite[48]{gorman2022universal}
+
+Another recent paper on these lines \parencite{bolt2025stylometric} explores the idea of `Stylometric Criticism
+of Latin Literature', which is adjacent to my own work on Latin verse. With this in mind, this paper
+makes some exploratory forays into verse-specific approaches that blend computational and literary
+thinking. In this domain, the most important step is the bridge from the computational analysis of
+the chosen features to create understanding.
+
+The main contribution of this paper is to apply methods to syntactic features that are specifically
+designed to extract feature importances, and focus on interpretability. Rather than working with
+high-dimensional vector distances, we apply classifiers (to learn to differentiate authors) and then
+explain the models that the classifiers construct using Shapley Values
+\parencite{lundberg2017unifiedapproachinterpretingmodel}. This method of model interpretation is popular,
+particularly in settings where its game-theoretic `fairness' guarantees are advantageous. In the
+present study, we demonstrate this approach on a corpus of classical Latin literature, predominantly
+poetry.
+
+\begin{table}
+    \setlength\tabcolsep{0pt}
+    \caption{ The verse and prose corpora used for the classification benchmarks. Length is given in
+        sentences (as parsed by NLTK) \emph{not} lines. }
+    \label{syntax:tab:corpus}
+    \begin{adjustbox}{max width=\textwidth}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcllc}
+            \multicolumn{3}{c}{Prose Corpus} & \multicolumn{3}{c}{Verse Corpus} \\
+            \noalign{\vskip 1mm}    
+            Author & Work & Sentences & Author & Work & Sentences \\
+            \midrule
+            Caesar & \emph{De Bello Gallico} & 1525 & Lucan & \emph{Pharsalia} & 2523 \\
+            Cicero & \emph{De Finibus Bonorum} & 1637 & Ovid & \emph{Metamorphoses} & 2935 \\
+            Quintillian & \emph{Institutio Oratoria} & 5185 & Ovid & \emph{Fasti} & 1877 \\
+            Seneca & \emph{De Beneficiis} & 1588 & Silius Italicus & \emph{Punica} & 4154 \\
+            Tacitus & \emph{Historiae} & 2333 & Statius & \emph{Thebaid} & 2636 \\
+            & & & Valerius Flaccus & \emph{Argonautica} & 2010 \\
+            & & & Vergil & \emph{Aeneid} & 3066 \\
+        \end{tabular*}
+    \end{adjustbox}
+\end{table}
+
+\begin{table}
+    \caption{ Benchmark scores for prose and verse classification with XGBoost and LinearSVC.
+        Average macro-F\textsubscript{1} score, random balanced subset, 25 runs, 90/10 train-test
+        split.  }
+    \label{syntax:tab:bench}
+    \begin{adjustbox}{max width=\textwidth}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc}
+            & & \multicolumn{6}{c}{Chunk Length (Sentences)} \\
+            \noalign{\vskip 1mm}    
+             Corpus & & 1 & 2 & 5 & 10 & 20 & 25 \\
+            \midrule
+            Prose (XGBoost) & & 63.9 & 72.4 & 84.6 & 88.9 & 94.8 & 94.9 \\
+            Prose (LinearSVC) & & 54.0 & 62.7 & 80.8 & 87.9 & 95.7 & 94.9 \\
+            Verse (XGBoost) & & 35.2 & 40.6 & 53.3 & 64.9 & 77.4 & 79.1 \\
+            Verse (LinearSVC) & & 30.4 & 35.9 & 38.8 & 52.0 & 68.8 & 75.1 \\
+        \end{tabular*}
+    \end{adjustbox}
+\end{table}
+
+An important, although disappointing, finding is that syntactic features are not as powerful as
+differentiators of verse style, when compared to the prose results from \textcite{gorman2020author}
+and his later, broader-based study \parencite{gorman2022universal}. This is not surprising. Given
+that Latin offers free word-order, and given the taxing constraints of the quantitative metrical
+systems, it is natural for authors to perturb their natural syntactic preferences. Since the feature
+extraction for this study is not precisely the same as the comparison studies, the methods are first
+benchmarked on prose, where we find classification accuracies broadly consistent with
+\textcite{gorman2022universal}. By comparison, the verse results range from not good to really quite
+terrible---with the single-sentence identification of Valerius Flaccus showing an F\textsubscript{1}
+score of just 2.5\%. In some cases, however, when authors have a distinctive style, the
+interpretability of the results shows great promise.
+
+\begin{figure}[t]
+  \caption{SHAP beeswarm plot showing the most important features for Ovid vs Other, 25-sentence chunks. Chunks are represented as
+  points, based on the model's prediction (log odds). Points to the right are more Ovidian, points with high
+  feature values are redder.}
+  \label{syntax:fig:shap_ovid}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/shap_ovid_other-crop.pdf}
+\end{figure}
+
+What can we learn by this kind of blended philology? Modern literary scholars now take for granted
+the ability to find specific words, phrases, and forms across the entire classical corpus with a few
+clicks instead of a trip to the hefty concordances, and this ease of access is a great aid to close
+reading. While the idea of recovering authorial intent is...complicated, these comparisons enrich
+our understanding of the possible meaning(s) of an author's lexical choice with \textit{context}.
+Here we can begin to envision the same kind of idea for syntactic constructions. Thinking about the
+semantic/literary effect of a certain phrase being in an oblique construction, or
+accusative-infinitive, or supine versus ut-clause should imply knowing something about \emph{both}
+the preferences of the author as well as the literary environment in which they wrote; the pragmatic
+(in a linguistic sense—the meaning that is made as opposed to the dictionary definition) `language
+of their time'.
+
+The final goal, where possible, is to see, at the sentence level, how authors differ in their
+syntactic choices, and in particular to identify the syntactic style that typifies an author. The
+SHAP Python library \parencite{lundberg2017unifiedapproachinterpretingmodel} offers a number of useful
+features in this regard, but requires access to a trained model to calculate the Shapley values. To
+this end, we first extract syntactic features, train a tree-based classifier, and then apply the
+SHAP software. Universal Dependencies were chosen as the base for the syntactic features, since they
+offer a deeper view of syntax compared to simply identifying parts of speech. The dependency
+relations contain not only grammatical information, but also allow the construction of a sentence
+tree.
+
+There is no freely available human tagged corpus that contains all of the works to be studied,
+so texts were first processed using UDPipe \parencite{straka-2018-udpipe}, which is available as a web
+application, and also offers a REST API. After writing a small client, I processed the complete
+poetic corpus from hypotactic.org \parencite{hypotactic}, which contains virtually all of classical Latin
+verse. The prose corpus was taken from the \textit{Perseus Digital Library} \parencite{PerseusDL}, which
+contains a large number of works, including all of the major prose authors. As mentioned, prose has
+been studied before, but it seemed important for comparison to process and benchmark the texts with
+the same toolchain. All texts were divided into sentences using NLTK \parencite{bird2009natural}, which
+is a well known Python library for natural language processing. Some small modifications were
+required to correctly recognize classical abbreviations (names, like Gn., Ti., dates, like Kal., and
+a few others) so as not to treat the abbreviating period as ending a sentence. Texts were then
+passed as `presegmented' to the UDPipe API, and the responses were processed into features. After
+some testing, I settled on the following features: unigrams and bigrams of Part of Speech
+(henceforth POS) tags, UDPipe `features' which include various grammatical information about each
+token, and the immediate syntactic head of each token: a feature like \texttt{amod\_obj} would
+indicate an adjectival modifier headed by a grammatical object. The full list of the dependency
+relations is maintained at \url{https://universaldependencies.org/u/dep/index.html} (this is the
+canonical source since there have been modifications since the original publication in
+\textcite{de2014universal}).
+
+In the original testing, I had included the distance between a token and
+its head, to try and capture things like hyperbaton (placing a nominal far away from its verb head),
+but in practice this led to lower accuracies due to the combinatorial explosion of features. All
+sentences were parsed as units, and when chunking was done it was done on sequential sentences
+(rather than collecting random tokens or sentences). This led, finally, to a little over one
+thousand features, which is sparse but still well within the capabilities of tree-based classifiers
+like XGBoost \parencite{chen2016xgboost} or standard benchmark classifiers like SVM with a linear kernel.
+Since the corpora are available under open licenses, the raw and processed corpora are included in
+the accompanying code repository, along with all of the processing and benchmarking code.
+
+\section{Evaluation}
+\begin{figure}
+  \caption{SHAP waterfall plot for one Ovidian sentence.}
+  \label{syntax:fig:shap_waterfall}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/ovid_waterfall-crop.pdf}
+\end{figure}
+
+\begin{figure}
+  \caption{SHAP feature importances (absolute values) with additional \texttt{hclust} clustering.}
+  \label{syntax:fig:ovid_clustered}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/ovid_clustered-crop.pdf}
+\end{figure}
+
+\subsection{Selecting UDPipe models}
+
+UDPipe offers five models for Latin, trained on different treebanks. It was not viable to perform a
+rigorous evaluation of each model as applied to Latin verse; only one treebank has verse against
+which to evaluate, and the way the dependency relations are annotated varies between the different
+treebanks (there is a reasonable amount of subjectivity in assigning the dependency relations, some
+treebanks have been automatically converted to UD while others were annotated `natively' in UD style). In
+the end I proceeded by manually evaluating a few dozen random sentences, gradually eliminating models that accumulated more
+than three egregious errors. The final two models were the Index Tomisticus (ITTB), trained on the
+largest treebank, and UDante, the smallest.%
+%
+\footnote{ Detailed statistics about the various treebanks is available at
+    \url{https://universaldependencies.org/treebanks/la-comparison.html}}
+%
+This was surprising, but perhaps the fact that UDante was focused on verse, even if medieval, was
+important, and perhaps the training data contained higher quality annotations. It was difficult to
+choose between the final pair---neither were consistently perfect, but they made mistakes in
+different ways. In the end, I performed all benchmarking with \texttt{latin-udante-ud-2.15-241121}.
+It is entirely possible that the prose results would be a little better with a different Latin
+model, but the main aim was to demonstrate the accuracy drop from prose to verse, so using the best
+verse model in both cases was a better choice.
+
+\begin{figure}
+  \caption{25-sentence chunks of Ovid, clustered by meter.}
+  \label{syntax:fig:ovid_meter}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/ovid_meter-crop.pdf}
+\end{figure}
+
+\subsection{Evaluation Corpora}
+
+Table \ref{syntax:tab:bench} compares the performance of XGBoost and LinearSVC on the verse and prose
+corpora (Table \ref{syntax:tab:corpus}). To easily compare with \textcite{gorman2022universal}, the classifiers
+are run on chunks ranging from 1 to 25 sentences. The mean sentence lengths in verse and prose are
+about 18 and 20 words, respectively, so this evaluation also uses a maximum (average) size of around
+500 words. Each configuration is the mean of 25 runs, using a 90/10 train-test split. As can be
+seen, the maximum mean F\textsubscript{1} score is around 95\% for prose, but verse lags
+significantly behind, peaking at just under 80\%. The prose corpus is chosen to contain a variety of
+authorial styles (to oversimplify, Caesar is terse while Cicero is ornate), but has a temporal span
+of around 150 years, raising the prospect of diachronic variation in general syntactic style.
+Unfortunately, the surviving classical corpus is small, and we must often take what we have rather
+than what we would like. No particular effort was made to control genre. For verse, I used mainly
+hexameter authors, since they are long, continuous works, and I planned to take contiguous chunks
+(of sentences). Using shorter works (epigrams, odes, epodes \textellipsis) would be complicated,
+since the longer chunks would contain several different poems. Again,  Ovid is the only author where
+some elegiac meter is included, and the didactic \emph{Fasti} seemed to be the best fit in terms of
+genre. Latin epic fits well enough as a genre label for the non-Ovidian works, but it must be noted
+that neither the \emph{Fasti} nor the \emph{Metamorphoses} can be considered `epic' in the same way.
+
+\section{Syntactic style in verse}
+
+It is not surprising, given that Latin has notionally free word order, that authors bend their
+syntactic style to meet metrical constraints. Nonetheless, this benchmark serves to confirm that
+intuition and give an idea of the effect size. For this reason alone, it seems dangerous to perform
+authorship attribution/verification based only on syntactic features. Unfortunately, the matter is
+complicated further by the fact that some authors are much more distinctive that others in their
+style. I benchmarked the classifiers on the binary classification task of Ovid vs Other (five other
+verse authors), and the results were quite acceptable---a single sentence F\textsubscript{1} score
+of 50\% for Ovid, rising to over 90\% for 25 sentence chunks (about 500 words). However, the results
+for Valerius Flaccus were abjectly terrible, with a single sentence F\textsubscript{1} score of just
+2.5\%, worse than a random guess. This effect can also be seen in the unsupervised clustering (using
+UMAP [\cite{mcinnes_umap_2018}])---one can see that some regions are only occupied by Ovid, whereas
+most of the plot is a jumble of different authors (Figs \ref{syntax:fig:umap} and \ref{syntax:fig:umap_authors}).
+
+However, all is not lost. The Shapley values calculated from the classification models offer a
+number of opportunities to better understand the style of certain authors.
+
+\section{Some Philological Exploration---Ovid vs Contemporaries}
+
+\begin{figure}
+  \caption{Two Ovidian sentence styles? UMAP cluster of single sentences, subplots by work.}
+  \label{syntax:fig:ovid_twostyles}
+  \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/ovid_twostyles-crop.pdf}
+\end{figure}
+
+In Figure \ref{syntax:fig:shap_ovid}, the Shapley values identify the most important features for
+distinguishing Ovid from the other five authors. The most distinguishing feature is simply the
+\texttt{AUX} feature---the number of auxiliary verbs (forms of \textit{esse} `to be'). Constructions
+with auxiliary verbs are a grammatical feature of written Latin, much as in its daughter languages, but in verse
+they are routinely omitted, perhaps to create more compact poetry and a `higher' style. Ovid,
+however, uses them more frequently, giving his verse a more immediate (and perhaps more informal)
+style.
+
+A compelling benefit of SHAP is that it allows us to dissect the model's predictions even for
+individual sentences. In Figure \ref{syntax:fig:shap_waterfall}, we can see that the most influential
+feature is the presence of four auxiliary verbs (\emph{est}, \emph{sit}, \emph{est}, \emph{sim}),
+making up more than a third of the final positive weight. Personal pronouns (\texttt{PRON}) are also
+important, as well as verbs in the indicative mood and present tense (another Ovidian trait, which
+will be discussed more shortly). This ability to understand predictions is crucial for literary
+analysis, and is in stark contrast with the black-box nature of many models, in particular the
+current trend towards LLMs. We can make this even more powerful by using clustering on the features,
+to identify groups of features that work together. This allows us to see redundant features, but
+also to get a feeling for interactions. In Figure \ref{syntax:fig:ovid_clustered}, the two most important
+feature clusters are revealing. The first cluster contains several features which more or less
+duplicate the information in the \texttt{AUX} feature. \texttt{AUX NOUN} and \texttt{NOUN AUX} are
+simply POS bigrams that occur more frequently because \texttt{AUX} is more frequent. The feature
+\texttt{cop\_conj} is a copular verb (in the UD dependency tree) headed by a conjunct, which is
+usually a verb or noun phrase co-equal with the sentence root. Copular verbs are, in Latin, mostly
+once again forms of \emph{esse}, so the feature is also slightly redundant. The second cluster is
+very interesting. It contains many verb features: indicative mood, present tense, finite, third
+person, and active voice. Taken altogether, this suggests a straightforward narrative style which
+engages the reader, as compared to the more ornate constructions found in other authors. This is not
+to say that Ovid is free of ornamentation (far from it!) but he tends more towards non-syntactic
+methods; assonance, alliteration, patterned lines, epanalepsis (a kind of repetition), and so on.
+
+\begin{figure}
+  \caption{ The highest scoring exemplars for `left style' and `right style' according to the model
+    predictions.}
+  \label{syntax:fig:twostyles_comparison}
+  \centering
+  \subfloat[Highest score for `left style']{
+    \includegraphics[width=0.45\textwidth]
+    {figures/ovid_leftstyle-crop.pdf}
+  }
+  \qquad
+  \subfloat[Highest score for `right style']{
+    \includegraphics[width=0.45\textwidth]
+    {figures/ovid_rightstyle-crop.pdf}
+  }
+\end{figure}
+
+
+As has been seen in other studies, meter also has an impact on syntactic style. Even though elegiac
+couplets are a dactylic meter (the hexameter line has identical rules to stichic epic hexameter, the
+pentameter is mainly dactylic with a `half-foot' at the central caesura and the end of the line),
+the poetic conventions of the form are different. In elegiac verse, the pentameter `responds' to the
+hexameter, so the couplet is a unit in more than just form. Sentences are, therefore, usually
+shorter (Ovid's median elegiac sentence is 12 words, versus 18 for hexameter), but even normalising
+for shorter sentences there are still differences. In Figure \ref{syntax:fig:ovid_meter}, we can see this
+effect clearly, demonstrating once again that the poetry effect is a counfound for detecting
+authorial style.
+
+Finally, here is one more example of the value of interpretable models as a tool for literary
+analysis. When examining Ovid's sentences as clustered by UMAP (Figure \ref{syntax:fig:ovid_twostyles}),
+there are two clear clusters, which occur in all works (also in the Metamorphoses, so not purely an
+effect of meter). By using SHAP to interpret classifiers, it is straightforward to understand this
+difference. First, the sentences are separated crudely; looking at the UMAP coordinates, we simply
+take points with an $x$-coordinate $<$ 9 as the first group, and the rest as the second. Next, we
+train an XGBoost classifier to predict those labels (`left style' or `right style'). In this case,
+since the clusters are so distinct, it is not surprising that the classifier accuracy is very
+high---an average F$_1$ score of 99\% (single sentence accuracy). Finally, we can produce SHAP
+waterfall plots to explain the predictions for the sentences with the highest respective
+scores---these will be the most typical of each class. In this case, unfortunately, the answer is
+slightly banal. The two styles are mostly differences in sentence length. Ovid tends to use short or
+medium length sentences (right style), but occasionally produces huge run-on sentences that cover
+many lines (left style). This behaviour is somewhat more frequent in the \emph{Metamorphoses}
+(stichic hexameters encourage longer sentences in general, as mentioned above), but happens
+throughout his works. Now that we know what we are looking for, this effect is also visible in the
+overall distribution of sentence lengths (Figure \ref{syntax:fig:twostyles_kde}). In short, Ovid's sentence
+lengths are not random; they fall mainly into ``punchy'' (median length of about six words),
+``normal'' (median length of about 12 words), and occasionally ``flowery'' (median length around 25 words, but
+sometimes even longer).  
+
+\subsection{Potential Weaknesses}
+
+In general, the syntactic analysis, even of verse, is powerful, and much more robust to confounding
+factors (like genre, subject, or revealing named entities) than lexical or $n$-gram analysis.
+However, there are a few caveats that are worth noting. A few of the UDPipe features, at least for
+Latin, are really thin proxies for lexis. The \texttt{AUX} feature, which as mentioned is the most
+revealing for Ovidian authorship, is an obvious example, since really it indicates forms of
+\emph{esse}. Some other 'Feature' classes marked by UDPipe were removed---e.g., the inflection class
+feature (\texttt{InflClass}) \texttt{LatX} which marks certain irregular verbs is mainly an
+indicator of constructs with \emph{facio}, a colloquial feature that is associated with Catullus.
+The feature \texttt{Aspect=Imp} for imperfect aspect was removed because it is also (correctly)
+applied to Latin infinitives, which renders it uninformative in terms of interpretation (both
+infinitives and perfect finite verbs are marked by a different feature) Also, with so many features,
+there is a great deal of interaction; this can be identified, to an extent, using the clustering
+approach shown in Figure \ref{syntax:fig:ovid_clustered}, but the features should certainly not be thought
+to be independent.
+
+\section{Discussion}
+
+\begin{figure}
+  \caption{ Smoothed distributions of sentence lengths for `left style' (long sentences, top) and `right style'
+    (short and normal sentences, bottom)}
+  \label{syntax:fig:twostyles_kde}
+  \centering
+  \subfloat{
+    \includegraphics[width=0.95\textwidth]
+    {figures/leftstyle_kde-crop.pdf}
+  }
+  \qquad
+  \subfloat{
+    \includegraphics[width=0.95\textwidth]
+    {figures/rightstyle_kde-crop.pdf}
+  }
+\end{figure}
+
+This work serves as another data-point to verify the potential of syntactic features as an
+authorship verification feature, but highlights the confounding stylistic effect of quantitative
+Latin verse. Inherent in that is yet another reminder, if one is needed, that verse in general is a
+unique textual domain which demands, and rewards, tailored approaches: it is dangerous to simply
+carry over techniques from the analysis of prose. The application of SHAP to classification models,
+and the benefits and flexibility of this interpretable approach should be considered a separate, and
+orthogonal result. The ideas described here, and the general workflow of `classify, SHAP, interpret'
+are simply templates, or flexible starting points. They can be applied in creative ways to any set
+of features that is useful for understanding a literary problem.
+
+The evolving domain of computational literary studies is a natural fit for interpretable methods.
+Even well-scoped (and well-established) fields like authorship verification are ill-served by
+opaque methods: after all, why should literary scholars accept a result from a computer program that
+they cannot understand, and which cannot be explained? It is incumbent on the stylometrist to be as
+clear and expositive as possible about their methods, but complex machine-learning techniques, not
+to mention inscrutable, closed source LLMs, can be resistant to interpretation even by the
+stylometrist themselves. Therefore, to try to move beyond fundamentally statistical questions (such
+as in the case of stylometry) towards real literary interpretation seems infeasible without strong
+interpretability guarantees.
+
+Methods like SHAP offer two advantages here. First, they work with almost any model, allowing the
+practitioner to exploit their preferred methods, rather than use approaches they may not know or do
+not trust. Second, by revealing the importance of, and relationships between, the features, SHAP
+allows the practitioner to identify potential weaknesses or biases in the model, as well as to
+provide a solid, interpretable explanation for each prediction. This does not guarantee that the
+model is `good' in any sense, but imparts much more insight into how it works under the hood.
+
+\section*{Availability of
+Data and Code}\label{syntax:sec:data}
+
+The supporting code for this article may be found at \url{https://github.com/bnagy/syntax-paper}. All code
+and data is available under CC-BY, except where restricted by upstream licenses.
+The code repository includes full reproduction data and code for the evaluation,
+as well as various supplemental figures and explanations.
+
+\section*{Acknowledgements}
+
+This work was supported by project 2020/39/O/HS2/02931, funded by Poland's National Science Centre.
+\FloatBarrier
+
+
+%%
+%% Define the bibliography file to be used
+\clearpage
+\printbibliography
+
+\end{document}
+
+%%
+%% End of file

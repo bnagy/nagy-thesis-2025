@@ -1,0 +1,98 @@
+\documentclass[../nagy_thesis.tex]{subfiles}
+
+\begin{document}
+
+\thispagestyle{empty}
+\chapter*{Podsumowanie}
+% {\noindent%
+%     \huge{\textbf{\textsf{Podsumowanie}}}
+% }
+
+% \noindent%
+% \setcounter{footnote}{0} 
+
+Niniejsza rozprawa stanowi próbę systematycznego zbadania potencjału pozaleksykalnych cech nie języka 
+jako skutecznych predyktorów w badaniu klasycznej poezji łacińskiej za pomocą metod stylometrycznych.
+Oprócz tradycyjnych zastosowań stylometrii do rozstrzygania autorstwa, niektóre obszary badań wykazują
+potencjał do wykorzystania tych metod w porównawczej analizie literackiej, w badaniach ewolucji kulturowej
+i w szeroko rozumianej krytyce literackiej. Przedstawione badania opierają się głównie na technikach 
+opracowanych przez Computational Stylistics Group na przestrzeni wielu lat, w szczególności na pracach 
+Macieja Edera, Mike'a Kestemonta, Jana Rybickiego i innych; luźno skupionych wokół wpływowego programu
+komputerowego \emph{stylo}. \emph{Stylo} zostało wykorzystane w niezliczonych pracach
+opublikowanych przez dziesiątki badaczy: ogólne zastosowanie miar odległości, przede wszystkim
+miary podobieństwa znanej jako Delta Burrowsa, do częstotliwości słów stanowi podstawę współczesnej
+stylometrii. W przypadku stylu leksykalnego / morfologicznego przyjmuje się ogólnie, że dla
+języków o wysokiej złożoności fleksyjnej, takich jak łacina, $n$-gramy znaków zapewniają większą moc
+statystyczną niż częstotliwości występowania słów lub ich form fleksyjnych.%
+%
+\footnote{Na ten temat zob. np. \fullcite{kestemont2014function} wraz z odniesieniami.}
+%
+Niniejsze badanie różni się jednak tym, że metody stylometryczne stosuje do wiersza, a nie do prozy.
+
+Wcześniejsze badania autora wykazały już, że cechy metryczne (wersyfikacyjne) łacińskiej
+poezji heksametrycznej są równie istotne %
+%
+\footnote{W sensie statystycznym, innymi słowy „bardziej prawdopodobne jest wykrycie
+    różnicy statystycznej, jeśli taka istnieje”.}
+%
+jak cechy „leksykalno-gramatyczne” (operacjonalizowane jako $n$-gramy znaków) prawdopodobnie są
+nawet silniejsze. Potencjał kryjący się za tym założeniem zaowocował projektem finansowanym przez
+Narodowe Centrum Nauki (grant 2020/39/O/HS2/02931), kierowanym przez prof. dr Macieja Edera. Głównym
+celem tego projektu, w którym uczestniczyłem jako doktorant, a tym samym głównym celem badawczym
+niniejszej pracy, było zatem rozszerzenie tradycyjnego zestawu cech językowych jako predyktorów.
+Jedynym ograniczeniem, biorąc pod uwagę, że cechy leksykalne są gruntownie przebadane, a cechy
+pozaleksykalne wykazały znaczący potencjał dla utworów wierszowanych, było to, żeby unikać cech
+leksykalnych. Decyzja o przeprowadzeniu dwóch badań, które za cel wzięły kwestię autorstwa w
+klasycznej poezji łacińskiej, wydawała się rozsądna; umożliwiała zarówno wykazanie użyteczności
+nowych metod w w rozwiązywaniu rzeczywistych problemów atrybucyjnych, jak i zwrócenie uwagi
+środowiska na potencjał drzemiący w tych metodach, co oczywiście miało na celu umożliwienie dalszej
+dyskusji naukowej i współpracy.
+
+Praca składa się z serii niezmodyfikowanych artykułów. Jej podstawą są dwa studia na temat weryfikacji autorstwa 
+(rozdziały \ref{chap:es} \& \ref{chap:nux}). Pierwszy artykuł potwierdza hipotezę, że \emph{Epistula
+Sapphus}, powszechnie znana jako \emph{Heroides} 15 Owidiusza, a także „podwójne” heroidy (listy
+16–21) są autentycznymi dziełami Owidiusza. Teza ta jest dobrze ugruntowana we współczesnej
+literaturze naukowej, ale nie weryfikowano jej jeszcze przy użyciu najnowszych technik obliczeniowych. 
+Bardziej zaskakujący (a zatem być może bardziej znaczący) wynik dotyczy wiersza znanego jako \emph{Nux} lub
+\emph{De Nuce}, który do czasów współczesnych był uważany za autentyczne dzieło Owidiusza, ale
+później ów pogląd uległ zmianie i obecnie jest ów utwór w większości uważany za dzieło Pseudo-Owidiusza.
+Zastosowanie w tym przypadku stylometrii komputerowej, opartej w dużej mierze na nowych technikach
+opracowanych na potrzeby niniejszej rozpracy, dostarczyło nowych dowodów na poparcie tezy, że jest to
+prawie na pewno autentyczny wiersz Owidiusza napisany na wygnaniu. Oba badania opierają się na
+metodach opublikowanych wcześniej przez autora, z dodatkiem nowej uogólnionej metody, która
+rozszerza znaną technikę General Imposters. Ponieważ ta nowa metoda jest nowatorska, została
+przedstawiona w formie pełnego artykułu na konferencji CHR 2024 (rozdział \ref{chap:bdi}), dzięki
+czemu mogła zostać poddana recenzji podczas procesu zgłoszenia, a także wnikliwej dyskusji z
+kolegami podczas konferencji.
+
+Pozostałe artykuły mają charakter bardziej eksperymentalny. Nie mogąc zignorować potencjału i
+popularności uczenia głębokiego (Deep Learning), postanowiłem wykorzystać interpretowalność map uwagi, aby
+sprawdzić, czy sieci CNN podkreślą stylistyczne aspekty stylu autorów w sposób, który poprawi nasze
+(ludzkie) zrozumienie (rozdział \ref{chap:fail}). Nie przyniosło to jednak przełomowych rezultatów. 
+Chociaż klasyfikatory uczenia głębokiego dawały bardzo dokładne wyniki (nieco lepsze niż moje zwykłe 
+podejścia oparte na uczeniu maszynowym, ale nie na tyle, żeby ich używać z pełnym przekonaniem), niestety 
+nie dawały interpretowalnych wyników — a przynajmniej ja nie byłem w stanie ich zinterpretować. 
+Podejście nazwane obecnie „metronomem” (rozdział \ref{chap:metronome}) zaczęło się od próby wykorzystania
+podstawowej analizy metrycznej jako przestrzeni cech stylometrycznych. Innymi słowy, zamiast
+używać pojęć i założeń teoretycznych tradycyjnej metryki i filologii (takich jak cezura,
+diereza, stopy metryczne itp.), dany wiersz byłby analizowany po prostu jako zbiór silnych i słabych
+pozycji, przerw między wyrazami i przerw między wersami. Odrzucając poparte tradycją kategorie dotyczące
+wersu daktylicznego i po prostu obserwując statystyki różnych cech metrycznych, być może odkrylibyśmy 
+jakiś wartościowy sygnał stylistyczny. Chociaż sygnał ów rzeczywiście istnieje, wyniki nie były jednak tak 
+mocne, jak w moich wcześniejszych badaniach. Szczęśliwym trafem technika ta okazała się jednak bardzo
+użytecznym narzędziem porównawczym, wartym dalszych badań. Ograniczona do klasycznego wiersza, technika
+metronomu najlepiej radzi sobie z każdym metrum i jest przydatna do ujawniania np. zmian w formalnym
+schemacie metrycznym w czasie lub związków między schematami — czego przykład przedstawiono jako
+studium przypadku w tym rozdziale. Wreszcie, w rozdziale \ref{chap:syntax} badam potencjał cech
+syntaktycznych. Zgodnie z oczekiwaniami, są one mniej przydatne jako cechy służące do przypisywania
+autorstwa, niż sugerowałyby to dotychczasowe prace badające prozę. Wykazuję jednak, że w niektórych
+przypadkach mają one duży potencjał jako narzędzie wspierające analizę literacką lub
+badania porównawcze.
+
+Podsumowując, niniejsza praca zawiera zbiór różnych wyników czterech lat pogłębionych badań.
+Niektóre podejścia sprawdziły się, inne okazały się mniej udane i pozostają tutaj jako ostrzeżenie,
+niczym nogi Ozymandiasa. Jeśli niniejsza dysertacja zawiera jedną, spójną tezę, to jest nią
+stwierdzenie, że „poezji nie można traktować jak prozy”, bez względu na to, jak kuszące
+metodologicznie może być takie uproszczenie. Więcej na ten temat we Wprowadzeniu.
+
+\end{document}

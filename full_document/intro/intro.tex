@@ -1,0 +1,187 @@
+\documentclass[../nagy_thesis.tex]{subfiles}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+\chapter{Introduction: \emph{Argumentum contra lexem}}
+
+\section{A Gentle Polemic}
+
+A thesis should have a thesis. In this case, we begin the story with a research project, funded by
+the Polish National Science Centre, with the same title as this \emph{lepidum novum libellum}:%
+%
+\footnote{ I am unable to resist an apotropaic invocation of Catullus (the greatest poet of all
+    time): \emph{cui dono lepidum novum libellum // arida modo pumice expolitum?} `To whom shall I
+    give this lovely little book, just now polished with dry pumice?' (Cat. \emph{Carm} 1.1). }
+%
+``Classical Latin verse: style beyond lexis''. That project was born from my conviction, following
+research I did in 2020--2021 on an interpolated passage in Silius Italicus' \emph{Punica}, that
+computational stylometry and authorship attribution techniques, as they existed at the time, were
+not powerful enough to be applied to questions in classical Latin poetry. This is, I believe, a
+twofold problem. In the first place, the prevailing academic opinion was that lexical approaches for
+prose required a sample of ideally a minimum of 5000 words, although later work revised this
+threshold to ``fewer than two thousand words in some cases'':%
+%
+\footnote{ The original guide was set out in \textcite{eder_does_2015}, his revision in
+    \citeyear{eder_short_2017}.
+}
+%
+none of the open problems in classical Latin verse, including the \emph{Additamentum Aldinum} where
+I began, contained anywhere near this many words.%
+%
+\footnote{ This heuristic, by the way, remains valid; current investigations of smaller samples
+    either use different features (character $n$-gram frequencies, syntactic features, POS masking,
+    type-token ratios \textellipsis) and/or more sophisticated models---the performance frontier now
+    being deep-learning models, although there is still competitive work using `simple' models
+    and statistical machine-learning. The approximate state of the art can be understood from the
+    PAN 2020--2021 shared tasks which featured both `traditional' and deep-learning entries,
+    summarized in \textcite{kestemont2021overview}. The description of the winning entry
+    \parencite{boenninghoff2021} is instructional in terms of understanding the level of
+    sophistication that has been reached. The field of course continues to advance: a new
+    short-sample approach using $n$-gram language models (more like a hidden Markov model, as
+    opposed to simple frequency vectors), based on cognitive theory \parencite{nini_aa}, is
+    described in a recent preprint \parencite{nini2025}. }
+%
+The second problem is that Latin verse imposes many more constraints
+on authors than does prose. Authors use the affordances of Latin's free word order to distort
+natural syntactic patterns. Classical style also routinely omits many prepositions and auxiliary verbs
+that are conventionally required in prose---the meaning is made clear either by readerly inference
+or, for prepositions, through nominal case. This greatly changes the base frequencies of the
+language, since these closed classes are the most frequently occurring in prose. Some content words
+appear to have been considered `unpoetic',%
+%
+\footnote{See the famous \textcite{axelson1945unpoetische} and many works in its footsteps.}
+%
+and moreover some words cannot be used at all, since their natural quantity is incompatible---as a
+simple example, consider a word like \emph{maluissem} (\metricsymbols{_ u _ u}); it can never be
+used in dactylic metres which allow only \metricsymbols{_ u u} or \metricsymbols{_ _}. All these
+factors combine to introduce a poetry-specific confounding effect that increases variance, rendering
+lexical methods less reliable. Essentially, I found myself with problems where modern quantitative
+analysis had not yet been applied, but which were resistant to existing tools and approaches.
+
+As surprising as it may seem, although there existed a wealth of quantitative philological work on
+non-lexical features, there were almost no modern stylometric approaches.%
+%
+\footnote{ The only work I was aware of at the time I began was \textcite{forstall_statistical_2010}.}
+%
+This, I believe, was partly due to the fact that most analysis was based on time-consuming \emph{ad
+hoc} scansion. Thus, in the two years preceding this project, I laid the groundwork to expand the
+range of available techniques to perform stylometric analysis on Latin verse. In particular, I wrote
+and evaluated code to use metrical features \parencite{nagy_metre_21}, and phonetic patterns
+(up to and including `rhyme') \parencite{nagy_rhyme_2022}. With access to this alternative feature
+universe, I was able to combine several kinds of analysis in our investigation of the
+\emph{Additamentum}, eventually contributing to the current (uneasy?) consensus that considers it
+non-genuine \parencite{Nagy_Lee_2023}. However, feature extraction is not the end of the story with
+stylometric analysis, and prosodic features were far from the only indicators of authorship that
+have been considered by traditional scholarship, or whose utility could be imagined. Thus, I
+continue the work here.
+
+Essentially, this thesis accreted around two new works of authorship verification. In Chapter
+\ref{chap:es} I describe work done on the authorship of several of Ovid's  \emph{Heroides}, most
+particularly the \emph{Epistula Sapphus} but (perhaps less controversially) also the so-called
+`Double \emph{Heroides}' usually numbered 16--21. This was work I performed at the very beginning of
+the current project, with techniques not much more advanced than those applied to the
+\emph{Additamentum}. Perhaps the most important result is detailed in Chapter \ref{chap:nux} where
+Dr Rebecca Menmuir drew my attention to the (wonderful) \emph{Nux}, which had been condemned to
+pseudo-epigraphical status, languishing in Appendices Ovidiana. In that study I used new techniques
+developed during the project, most particularly a novel method of bootstrap analysis (Chapter
+\ref{chap:bdi}). We argue strongly, \emph{contra} the twentieth century view, that it is a genuine
+Ovidian work, and should be restored to his canon. The remaining papers consist of experimental
+methodological investigations, all focused on improving our ability to distinguish or understand
+authorial style in classical Latin verse. In some cases (Chapter \ref{chap:fail}) the approaches
+were not promising enough to pursue further during this project. In others, there was partial
+success (Chapter \ref{chap:syntax}). In one case, the technique was found to be a poor fit for
+authorship verification, but shows a great deal of potential for comparative literary analysis or
+historical cross-linguistic work on poetic forms. That paper, Chapter \ref{chap:metronome}, is
+included here not only because it does pertain to style but more broadly because it links to an
+important emerging area called computational poetics.%
+%
+\footnote{I have been greatly influenced in my thinking by the ideas of several scholars here.
+Artjoms Šeļa, working in the tradition of the `semantic halo' of metre (\textcite{gasparov1999metr}, but
+see \textcite{trunin2017towards} for an overview in English) has pushed the computational frontier in
+this area (e.g., \cite{sela_semantics_2022}), and working also with Petr Plechác
+(\cite{plechac_versification_2021}, \cite{plechavc2019assessing}) has brought me closer to a
+holistic idea of computational poetics, of which my work on Latin is one piece.}
+%
+
+When I said before that poetic constraints (metre, for example) act as a confound when isolating
+(lexical) authorial style, that is not the end of the story. The effect of metre is not random. Metres act as
+cultural technologies that carry inherent association and meaning, and these meanings are
+transferred virally across languages and cultures. In Latin, for example, stichic hexameters,
+inherited from the Homeric tradition, are the metre of epic, and promise weighty themes---the
+\emph{Aeneid}, the founding myth of Rome; \emph{De Rerum Natura}, the earliest Latin grappling with
+natural philosophy and the nature of everything; or \emph{De Bellum Civili}, the
+retelling, or some may say rewriting, of the generational trauma surrounding the events that sounded
+the death knell of the Republic. These associations are not explicit, nor are they
+binding---Columella's \emph{De Re Rustica} is hardly a foundational work of Roman identity, but when
+Ovid chooses to write the \emph{Metamorphoses} in hexameters, or for that matter to write the
+didactic \emph{Fasti} (which certainly \emph{is} a work of Roman identity) in elegiac couplets,
+there is a cognitive dissonance that should be understood for the reader to fully experience the
+works. Metre is deeply entwined with both meaning and style. 
+
+With all that said, the findings here constitute both a promise and a warning. First, the promise.
+In this and previous work it has been clear, over and over again, that poetic features offer a
+clearer view of authorial style. This is certainly demonstrated in the present domain, but, I claim,
+is true more broadly. Yes, these features are less affected by genre, and less prone to bias due to
+easily identifiable keywords and named entities, but more to the point I believe they more truly
+reflect the unconscious stylistic choices, the aesthetic identity, of each author. In the
+foundational works of prose stylometry, a great deal was made of closed-class words, `and', `but',
+`if', `when', based on the theory (which to date is mostly unchallenged) that these are less
+consciously controlled by authors, and therefore reveal more of their `true' stylistic idiolect.%
+%
+\footnote{ The seminal formulation is of course \textcite{mosteller_inference_1963}, but the modern
+    theory is set out in \textcite{van2005new}.}
+%
+In the same way, a Latin author's taste for initial dactyls, fourth-foot caesurae, or elisions seems
+to be part of their poetic soul. By using poetic features, I have been able to work with fragments
+orders of magnitude smaller than the 2000 word `minimum' for prose samples and have good
+reason---via evaluation---to expect sensible results. This has afforded stylometric access to
+problems that were previously beyond reach. Working with short samples, however, is a benefit of the
+more powerful feature domain, not a goal in and of itself. In most cases, my methods are nothing
+remarkable; I perform by and large the same kind of analysis (perhaps with some updates or
+adjustments) that other stylometrists perform, it is the fact that I apply them to poetic features
+instead of words that provides the advantage.
+
+But second, the warning. It is now quite clear to me that poetic constraints, and in Latin verse
+that most of all is metrical constraints and customs, have such a profound effect on lexical and
+syntactic choices that it is almost unthinkable to compare works across metres. Stylometrically, if
+we had a long verse in Sapphic stanzas and wondered if it were by Vergil, then in my view any
+quantitative approach would be a nonsense, since we have no valid comparanda. Worse---in Chapter
+\ref{chap:syntax}, when experimenting with syntax, it is clear that Ovid's hexameter style of
+versification and syntax is so different to his elegiac style that, statistically, they may as well
+be different authors. This is not just the metrics: sentence lengths, parts of speech, lexis,
+register; everything yields to the irresistible force of metre.
+
+\section{Practical Matters}
+
+Much of the value of this work, in particular for practitioners of computational stylometry, lies
+perhaps outside this text. For each of the papers, there is an associated code repository on github,
+generally of the format https://github.com/bnagy/<something>-paper (each paper will contain this
+reference). The repositories are all under free and open licenses (to the extent possible; in some
+very minor areas I am restricted by upstream licenses). These repositories contain Python notebooks
+detailing, step by step, the entire analysis process, from processing the texts to evaluation,
+analysis, and data visualisation. In many cases, they contain tangential exploratory code or results
+that are not described in the papers (in the service of concision). I have made every effort to
+provide clear code that can reproduce each figure, and exactly replicate all evaluation results by
+using seeded random number generators. I have tried to make it as easy as possible for another
+stylometrist with a working knowledge of Python to replicate, expand, or adapt for their own work
+the approaches taken for each paper. In addition, I provide installable Python libraries for the
+code used to process poems in the MQDQ XML format (\url{https://github.com/bnagy/mqdq-parser}), a
+standalone library for R and Python that implements my Metronome algorithm from Chapter
+\ref{chap:metronome} (\url{https://github.com/bnagy/metronome}), and a Python library that
+implements the BDI algorithm from Chapter \ref{chap:bdi}, as well as an updated version of General
+Imposters as implemented by \textcite{kestemont_caesar} (\url{https://github.com/bnagy/ruzicka}). It has
+been an enormous pleasure to see other scholars using these tools in new domains and in ways that I
+had never envisaged---pushing to me improve or adapt them.
+
+Digital versions of the texts are taken either from MQDQ \parencite{mqdq_2007}, or the collection
+scanned by David Chamberlain, \url{hypotactic.com} \parencite{hypotactic}. I have never encountered
+a case where specific critical editions sway the computational results, but in the papers where they
+are important to human literary analysis they are discussed as they arise. Except if noted, any
+translations from Latin are my own, usually aimed at clarity rather than elegance.
+
+\clearpage
+\printbibliography
+
+\end{document}

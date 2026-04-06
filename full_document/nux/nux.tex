@@ -1,0 +1,1411 @@
+\documentclass[../nagy_thesis.tex]{subfiles}
+\addbibresource{../thesis.bib}
+
+\begin{document}
+
+\chapter{A Stylometric Reassessment of the (Pseudo?) Ovidian \emph{Nux}}
+\chaptermark{A Stylometric Reassessment of the \emph{Nux}}
+
+\label{chap:nux}
+ \section*{Abstract}
+ This article reproposes that the elegy known as the \emph{Nux} is a genuinely Ovidian poem, written
+ during Ovid’s relegation in the early first century \textsc{ce}. The poem’s current status as a
+ pseudo-Ovid rests more on the lack of conclusive authentication than on positive evidence: this
+ study provides new stylometric analysis which argues for a reconsideration of the text as
+ genuine. We situate the \emph{Nux} in Ovid’s exile, before reassessing its authorship using stylometric
+ analysis. Our analysis strongly suggests Ovidian authorship, and, further, demonstrates that the
+ analysis can competently detect imitation. We consider the implications of accepting the \emph{Nux} as
+ genuine.
+
+%%%%%%%%%%%%%%% Main text %%%%%%%%%%%%%%%
+%\linenumbers
+
+\section{Introduction}
+
+In the recent \emph{Appendix Ovidiana: Latin Poems Ascribed to Ovid in the Middle Ages}, one can
+find the text and translation of the elegiac poem entitled \emph{Nux}, otherwise known as \emph{De
+nuce} (“[On] The Walnut Tree”). Though the collection is carefully named (as a group of poems
+ascribed to Ovid rather than invoking the terms \emph{genuine}, \emph{pseudo}, or other suggestions
+of intentionality), it is a volume of Ovidian pseudepigrapha and in at least one case a forgery of
+Ovid.%
+ %
+\footnote{ The editors say as much on the first page. \parencite[ix]{pfuntner2020appendix}. The
+unequivocal forgery, that is a work intended to deceive, is \emph{De vetula} (in
+\textcite[134--297]{pfuntner2020appendix}); \textcite[p. 23 n. 9]{haynes2022roger} argues for
+\emph{Metamorphosis flaminis in gallum} as another (minor) forgery on the basis of a marginal note
+(see the poem in \textcite[326–329]{pfuntner2020appendix}). On some distinctions between
+forgeries and pseudepigrapha, see \textcite{metzger1972literary,peiranogarrison23}. }
+ 
+The inclusion of the \emph{Nux} in a collection of spuriana seems to cement its status as
+pseudepigraphal,%
+ %
+ \footnote{ The introduction to \emph{Appendix Ovidiana}, while including the \emph{Nux} as a piece
+ of pseudepigrapha in the volume, is carefully equivocal on the question of Ovidian authorship
+ \parencite[xiv]{pfuntner2020appendix}, drawing on similar conclusions made in
+ \textcite[294--295]{hexter2011}. }
+%
+ after centuries of unquestioning attribution to Ovid, declarations of spuriousness in the
+nineteenth century, and a twentieth century in which heated debates have mellowed into the
+agnosticism often expressed in twenty-first-century scholarship.%
+ %
+ \footnote{ In the nineteenth century, doubts set in as to the authenticity of the poem on account
+ of textual and linguistic problems (on which, see \cite[11]{pulbrook85}). Below we describe the
+ tenor of twentieth-century debates on the poem’s authenticity. } 
+ %
+ This conclusion has been reached not due to positive evidence, but rather due to a lack of
+ conclusive authentication. In this paper, we present new stylometric evidence which re-opens
+ this debate.
+ 
+ The stylometric analysis which we present supports the theory that the \emph{Nux} is a
+ genuinely Ovidian poem. Instead of its traditional composition date of the late-first-century
+ \textsc{ce},%
+ %
+ \footnote{ \textcite[471]{lee1958} argues for “sometime after 88” \textsc{ce}, based on a connection to Silius
+ Italicus, Pun. 15.484–487; \textcite[400--401]{wilamowitz-moellendorff1877} proposes a Neronian date; and
+ \textcite{herrmann1949controverse} suggests 56 \textsc{ce}. See further \textcite[469--471]{lee1958}. }
+ %
+ we argue that it was composed by Ovid during his relegation to Tomis between 8 and 17/18
+ \textsc{ce}. It may well postdate the \emph{Tristia}, providing fresh insights into a poet reflecting on years
+ of exile and years of exilic poetry which thus far had failed to produce an imperial pardon. The
+ first section of this article therefore situates the \emph{Nux} in Ovid’s life and poetic corpus,
+ viewing the \emph{Nux} as an allegory for Ovid’s exile. After exploring the possibility and feasibility
+ of imitating Ovid, and of the \emph{Nux} being an imitation, we turn to the results of the stylometric
+ analysis. The computational methods applied test both the language and the style of the poem,
+ and the results concerning the \emph{Nux} are contextualised using other examples of Classical elegiac
+ verse: Roman, from Catullus, Propertius, and Tibullus; some of Ovid’s own elegiac works, the
+ \emph{Amores}, \emph{Epistulae ex Ponto}, single and double \emph{Heroides}, \emph{Ibis}, \emph{Tristia}, and the fragmentary
+ \emph{Medicamina faciei femineae}; and a first-century \textsc{ce} pseudo-Ovid, the \emph{Consolatio ad Liviam}. To
+ address the unlikely possibility that the \emph{Nux} could be a wholly medieval fabrication, we also
+ compare works from two tenth- and eleventh-century elegists, Baudri of Bourgueil and Rodulfus
+ Tortarius. In the concluding sections of this article, we consider the implications of
+ reintroducing the \emph{Nux} to the Ovidian canon. The \emph{Nux} has long been bound up with assessments of
+ its aesthetic quality and potential utility, whether that utility lies in its value as a
+ pedagogical tool, as a justification for reading genuine Ovid, or as part of an argument for
+ (in)authenticity. While we propose that it is in fact an Ovidian work, we seek to separate the
+ question of authorship from its aesthetic quality.
+
+ \subsection{Textual transmission}
+The earliest extant witnesses to the \emph{Nux} date, by R. J. Tarrant’s estimations, to “the
+decades before and after 1100” \parencite[285]{tarrant_trans_nux}, a dating generally corroborated
+by John Richmond’s account of the poem’s textual transmission
+\parencite[468--468]{richmond2002manuscript}. There are two important early copies: Oxford, Bodleian
+Library, Auct. MS F.2.14 (saec. XI\textsuperscript{2}), perhaps from the Benedictine abbey of
+Sherbourne in England; and Florence, San Marco, MS 223 (saec. XI\textsuperscript{2}).%
+%
+ \footnote{ There are some differences in \textcite{tarrant_trans_nux} and
+ \textcite{richmond2002manuscript}'s descriptions of the Oxford and Florentine manuscripts. Tarrant
+ considers the Oxford manuscript anterior to the Florentine one, where Richmond considers them both
+ simply from the second half of the eleventh century; and where Tarrant speculates that Florence MS
+ 223 is French in origin, Richmond speculates that it is Italian.}
+ % 
+ Neither of these manuscripts is the archetype, which is lost, and neither, as Tarrant states,
+“[seems] directly responsible for any of the other surviving manuscripts”
+\parencite[285]{tarrant_trans_nux}. Martin Pulbrook compiles some 67 manuscripts for his edition
+\parencite{pulbrook85}, and in the Middle Ages the \emph{Nux} often appeared in the omnibus editions
+of Ovid which grew in popularity from the twelfth century onwards.%
+ %
+ \footnote{ As found, for instance, in Eton College, MS 91 (saec. XIII, ?France), which contains
+ the \emph{Nux} (as \emph{De nuce}) alongside twelve other genuine and pseudo-Ovidian texts. On
+ omnibus Ovids, see \textcite[258]{tarrant_trans_ovid}. }
+ 
+To exist only in witnesses from the eleventh century onwards is not especially unusual for Ovidian
+manuscripts, and need not suggest that the poem was composed around that time. Despite the clear
+influence of Ovid throughout late antiquity \parencite[17]{fielding2014poet}, our surviving codices
+tend to date from the ninth century onwards, as with the famous Dunstan Classbook (Oxford, Bodleian
+Library, Auct. MS F.4.32 [saec. IX], containing Book I of the \emph{Ars}). The earliest extant
+copies of the \emph{Fasti} are from the tenth century \parencite{tarrant_trans_nux}, and only fragments
+of the \emph{Tristia} exist before the twelfth century.%
+ %
+ \footnote{ Per \textcite[282--283]{tarrant_trans_nux}, and see further \textcite[p. 87 n. 23]{hexter1986} for an ancient fragment
+ of a single couplet. }
+ %
+ The exilic \emph{Ibis}, universally considered genuinely Ovidian, survives only from manuscripts
+postdating 1200 \textsc{ce}—well after the emergence of the Nux—with some evidence of circulation
+throughout the twelfth century.%
+ %
+ \footnote{
+ \textcite[273]{tarrant_trans_nux}, speculating on a ninth- or tenth-century archetype which does not survive.
+ }
+ %
+ And the \emph{Medicamina}, a text surviving only in fragments,
+	circulated in its earliest form with the \emph{Nux} (indeed, it appears on the same folio as the
+	\emph{Nux} in Florence MS 223), and yet it is considered genuine.%
+ %
+ \footnote{ \textcite{richmond2002manuscript} treats the transmission of the \emph{Nux} and
+ \emph{Medicamina} together. While they appear together in Florence MS 223, on fol. 55v, they do not
+ in Oxford Auct. F.2.14. }
+ %
+ The appearance of the
+\emph{Nux} around 1075–1100 \textsc{ce} likely speaks more to the burgeoning twelfth-century renaissance,
+which saw the production of manuscripts increase dramatically, than to its date of composition—or,
+indeed, it may act as a herald of Traube’s \emph{aetas Ovidiana} of the twelfth and thirteenth centuries.%
+ %
+ \footnote{ On the twelfth-century renaissance, see \textcite{benson1982renaissance}, and on Traube’s
+ \emph{aetetes} Vergiliana, Horatiana, and Ovidiana, see \textcite[113]{traube1911}. Traube’s
+ \emph{aetas Ovidiana} is linked to the twelfth-century increase in manuscript production:
+ \textcite[73]{olsen1995reception}, notes that in the period between the ninth and twelfth centuries,
+ the twelfth century is responsible for at least seventy percent of the preserved witnesses of
+ Ovid’s \emph{Ibis}, \emph{ex Ponto}, \emph{Fasti}, \emph{Tristia}, \emph{Metamorphoses}, and
+ \emph{Remedia amoris} across the continent.}
+ 
+
+The vicissitudes of manuscript survival, then, do not help us date the \emph{Nux}. Nevertheless it
+is true that some Ovidian texts do appear in fragmentary form, or are alluded to in literature,
+earlier than their surviving witnesses, which is not the case for the \emph{Nux}. For instance, a
+couplet from the \emph{Tristia} (\emph{Tr.} 1.1.11–12) was known from an earlier inscription (CIL
+6.2, no. 9632), which Ralph J. Hexter dates no more precisely than “ancient” \parencite*[p. 87 n.
+23]{hexter1986}; twenty-five lines of Book IV of \emph{Epistulae ex Ponto} survive in a
+fifth-century codex reused in the eighth century at Luxeuil \parencite[263]{tarrant_trans_nux};
+and writers from the Carolingian period were clearly greatly influenced by Ovid, especially his
+exilic works, despite there being few extant witnesses from the period.%
+ %
+ \footnote{ On the Carolingian transmission of Ovidian manuscripts, see \textcite[449]{richmond2002manuscript}; and on
+ the Carolingians and Ovid in exile, see \textcite[418--422]{hexter2002b}. }
+ %
+ Thus, as mentioned, for the sake of thorough comparison our computational analysis includes
+comparisons of the \emph{Nux} with a selection of medieval Latin elegies, in order to show more
+fully that the \emph{Nux} is demonstrably more like first-century elegy than eleventh-century.
+
+\section{The \emph{Nux} and its exilic allegory}
+
+The Nux is an allegorical poem voiced by a walnut tree and addressed to a passer-by; in 182 lines of
+elegiac couplets, the tree plangently describes its lonely and miserable life. These features mark
+it as an elegy in the tradition of Aesop, whose corpus includes a lament by a nut tree, and Greek
+sepulchral epigrams, which sometimes include addresses to passers-by. As an allegory, it has been
+read as a parallel for Ovid’s plight in exile.%
+%
+\footnote{ On these traditions of the Nux, see \textcite[212]{knox2009lost}; on the allegory of the Nux,
+see \textcite{beck1965ovid,melo2021intertextualidade}. }
+%
+Situated on the side of a road (\emph{Nux ego iuncta viae},
+“I am a roadside walnut tree,” l. 1),%
+%
+\footnote{ Text and translation of the Nux is taken from \textcite[32--43]{pfuntner2020appendix}.
+ Our stylometric analysis uses the electronic edition from MQDQ \parencite{mqdq_2007} which is based
+ on \textcite{lenz1956}; Hexter, Pfuntner, and Haynes’ text generally follows Lenz’s edition. }
+%
+it finds itself the target of intense abuse. Passers-by pelt it with stones, injuring the tree in
+pursuit of its fruit, which is knocked off prematurely; the \emph{nux} is defenceless against attacks and
+moreover is exposed to the elements because of its roadside position. Over the course of the poem,
+the tree alternates between describing its wounds and emphasising its blamelessness. These injuries
+are described in expressive and emotive detail (for instance, in the couplet \emph{At mihi saeva nocent
+mutilatis vulnera ramis,} / \emph{nudaque deiecto cortice ligna patent}, “But cruel wounds hurt my mutilated
+branches, and my wood lies bare where the bark has been stripped away,” ll. 37–38). The abuse occurs
+despite the tree being innocent of any crime, which it hastens to establish (\emph{cum sim sine crimine
+vitae}, “and though my life is blameless,” l. 1). It even provides a service to its neighbourhood,
+and is important to farmers (l. 57)—but as it bemoans, \emph{Omnia cum faciam, cum praestem sedula
+cunctis / officium, saxis officiosa petor}, “Though I do all these things, though I provide untiring
+service to all, despite being ever dutiful I am pelted with stones” (ll. 121–122). Crucially, the
+\emph{nux} is being targeted because of its fruit, by which it is harmed not due to any inherent fault, but
+because of the actions of others. The poem does not conclude with a resolution to the walnut tree’s
+complaint. Rather, the final couplets are a petition for closure: burn it or cut it down if found
+guilty, the \emph{nux} exhorts, or if no fault is found, spare it (ll. 177–182).
+
+\subsection{Thematic and linguistic parallels with Ovid’s exile poetry}
+
+If the brief description above sounds somewhat familiar, it is because the Nux picks up a multitude
+of refrains from Ovid’s other poetry from exile. In 8 \textsc{ce}, Ovid was relegated to Tomis on the Black
+Sea by the Emperor Augustus, where he was to remain until his death in 17 or 18 \textsc{ce}. His crime,
+famously, was twofold: \emph{carmen et error}, “a poem and a mistake” (\emph{Tr}. 2.207),%
+%
+\footnote{Quotations from Ovid’s exile poetry are from \textcite{goold1996tristia}.}
+%
+ according to Ovid himself, where the \emph{carmen} is widely understood to be the erotodidactic
+\emph{Ars Amatoria}, those poems teaching men and women how to love, and the \emph{error} is left
+deliberately vague by Ovid.%
+%
+\footnote{ His most explicit reference to a mistake appears in the \emph{Tristia}, where he alludes
+ to seeing something which he should not have (\emph{Tr}. 2.103–6, and see also \emph{Tr}.
+ 3.5.49–50). For various theories on the mystery of the error, see \textcite{thibault1964mystery}.}
+%
+In exile, Ovid wrote several letters (collected in the \emph{Tristia} and \emph{Epistulae ex Ponto})
+to named and unnamed addressees, often to friends or his wife, and even to enemies or disloyal
+friends. The ultimate addressee behind all of these letters is the emperor, who alone could have
+granted Ovid reprieve from his relegation. There is no evidence that these petitions were ever
+successful, even after the succession of Tiberius upon Augustus’ death in 14 \textsc{ce}, and moreover there
+is no evidence that Ovid ever returned to Rome. Besides his epistles, Ovid also wrote a curse-poem
+in exile known as \emph{Ibis}, a long diatribe against an unknown enemy; he most likely composed the
+double \emph{Heroides} (\emph{Her}. 16–21) in exile;%
+%
+\footnote{ Both the authorship and the dating of the double \emph{Heroides} have been debated. Most now
+ conclude that they are genuinely Ovidian and were composed in exile: see
+ \textcite[143--148]{heyworth_16}; \textcite{nagy_heroides23}; \textcite[2--4]{davis2023}. }
+%
+ and he certainly revised several of his pre-exilic texts, including the \emph{Metamorphoses} and
+\emph{Fasti}.%
+%
+\footnote{On Ovid’s revisions, see \textcite{martelli2013ovid}.}
+%
+All of this is to say that Ovid did not stop writing or revising upon his banishment (despite his
+claims of diminishing poetic skill, as at \emph{Tr.} 5.7.58 or \emph{Tr.} 5.12.21–22). Quite the
+opposite: in exile Ovid produced a great deal of poetry, some of which is focused on lamenting and
+appealing for a return to Rome, but much of which is varied in theme, form, and length (as with the
+\emph{Ibis}, which stands alone in the Ovidian corpus, or in his revisions to individual lines and
+sections of previous works).
+
+The Nux reads as a new, allegorical approach to by-then old complaints. While veiled by allegory,
+the basic situation of Ovid in exile and the most pressing concerns from his exilic works are all
+present here. The walnut tree is banished to the outermost regions of his master’s territory, close
+to a public road on unvalued land (ll. 59–60). Tomis (modern-day Constanța in Romania) was at the
+borders of the Roman Empire. The tree’s placement is allegedly for the good of the crops, which we
+can read metaphorically as the populace. This is a land which is clearly dangerous, and in much the
+same way that Tomis is dangerous for Ovid. The terrain and the weather conditions are extreme, with
+no aid from the \emph{colonus} or reprieve from the elements (as, for instance, at the heat and thirst of
+the couplet \emph{Sole licet siccaque siti peritura laborem,} / \emph{irriguae dabitur non mihi sulcus aquae},
+“Although I toil close to death from the sun and from parching thirst, no trench of water will be
+given to me for irrigation,” ll. 65–66). Likewise, one of Ovid’s chief complaints is the barrenness
+of Tomis and the cold—so he asks, rather summing up much of the exile poetry, \emph{quid melius Roma?
+Scythico quid frigore peius?}, “What is better than Rome? What worse than the cold of Scythia?”
+(\emph{Pont.} 1.3.37).%
+%
+\footnote{
+ See also, for instance, \emph{Tr.} 3.10.25–50; \emph{Pont.} 4.4.3–4.
+}
+%
+The \emph{nux} must contend with assaults and a constant threat of attack from those
+seeking its fruits; so too does Ovid fear his neighbours, the Getes and Sarmatians, whom he portrays
+as bellicose and barbaric (\emph{Tr.} 4.4.59; \emph{Pont.} 1.2.13–16; \emph{Ibis} 637–638).%
+%
+\footnote{ Like Ovid’s fears that he is losing his skills in poetry and in Latin, the dangers of
+ Tomis’ land and its inhabitants are much exaggerated in the exile poetry. Tomis was cultured,
+ boasting a gymnasium and civic building, while the tribes which Ovid calls his neighbours were in
+ fact many miles away. Debunking these claims by Ovid are \textcite[164]{videau-delibes91}; \textcite[p. 158,
+ 219 n. 15]{habinek1998politics}; and \textcite[235]{williams02exile}. }
+
+Perhaps most important in a comparison between the \emph{nux} and Ovid in exile is the claim, never
+abandoned by either tree or Ovid, that their ‘fruit’ has done them harm, although they are innocent
+in its production. The \emph{nux} declares that \emph{fructus obest, peperisse nocet, nocet esse
+feracem}, “my fruit does me harm, it injures me to have produced it, it is harmful to be fruitful”
+(l. 107), a thinly veiled echo of Ovid’s oft-repeated formulation that his \emph{Ars}, poetry, and
+genius have caused him harm—\emph{ingenio perii qui miser ipse meo}, “I, a wretch who has perished
+through my own talent” (\emph{Tr.} 2.2), as he refers to himself. Ovid even inscribes the claim on
+his imagined epitaph, dictating that it should read: \emph{hic ego qui iaceo tenerorum lusor amorum}
+/ \emph{ingenio perii Naso poeta meo}, “Here I lie, he who played with tender loves, Naso the poet,
+betrayed by my genius” (\emph{Tr.} 3.3.73–74). Ovid has produced poetry—the fruit of his labours, as
+it were—and it has caused him harm. While he maintains his innocence throughout the exile poetry,
+Ovid must also tread a fine line between what seems to be clear pride in the genius of his work and
+the need to distance himself from it. Hence, in \emph{Epistulae ex Ponto} 3.3, Ovid describes Cupid
+appearing to him in a dream, upon which Ovid roundly rebukes Love for dictating his poetry to him.
+In this paradigm, Ovid is the masterful \emph{praeceptor amoris}, Love his powerful but subordinate
+student (Ovid insists that \emph{discipulo perii solus ab ipse meo}, “I am the only one who has been
+ruined by his own pupil,” \emph{Pont.} 3.3.46)—a contradictory configuration which never quite
+settles on who is to blame (or who deserves the praise) for the \emph{Ars}. Within the poetic
+distance of the \emph{Nux}’s allegory, Ovid can go further: neither the tree nor its fruit are at
+fault, and the blame lies squarely on those who plunder from it. One recalls the comments of Modoin
+in a letter to the banished Theodulf in the ninth century: \emph{pertulit, an nescis, quod longos
+Naso labores,} / \emph{Insons est factus exul ob invidiam}, “Or do you not know that Ovid endured
+long years of suffering? Innocent, he was exiled on account of envy.”%
+%
+\footnote{Text in MGH PLAC 1.571; translation in \textcite[419]{hexter2002b}.}
+
+The envy of whom? The question of who has wronged the walnut tree or Ovid is fraught with danger,
+precisely because that person has the power to pass further judgement on both figures and is not
+doing so. Roger Beck has argued convincingly that the master of the land on which the \emph{nux}
+stands (the \emph{colonus} and \emph{dominus}) is Augustus \parencite[150--151]{beck1965ovid}. The
+tree is neglected by the farmer (l. 58) and expelled to the furthest regions of the farmer’s land
+(ll. 61–62), and Beck further suggests that in the comment that \emph{Haec mihi perpessae domini
+patienda querela est:} / \emph{causa habeor, quare sit lapidosus ager}, “And after putting up with
+this, I must endure the complaint of my master: I am considered the cause of the field’s stoniness”
+(ll. 123–24), we find allusions to “the blame laid on Ovid by Augustus for the corruption of morals
+by misuse and misunderstanding of the former’s love poetry” \parencite[151]{beck1965ovid}.
+
+There are several other parallels between the ruling figure
+who lies behind both the \emph{Nux} and Ovid’s exilic works. The walnut tree invokes a common
+Ovidian motif by referring to the strength and the might of Caesar, declaring that:
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+ \begin{onehalfspace}
+ \dots nec, dum regit omnia Caesar,\\
+ \phantom{xx}incolumis tanto praeside raptor erit.\\
+ At non ille deus pacem intra moenia finit:\\
+ \phantom{xx}auxilium toto spargit in orbe suum.\\
+ \end{onehalfspace}
+ \footnotesize
+ \noindent\dots while Caesar rules the world, no thief will be safe under so powerful a protector. But that god
+does not limit peace to within city walls: he extends his aid throughout the entire world.
+\begin{flushright}
+  (ll. 143--146)
+\end{flushright}
+\smallskip
+\end{adjustwidth}
+
+These words could be lifted wholesale from the \emph{Tristia} or \emph{Epistulae ex Ponto}. In those works, the
+emperor is a deity, often likened to Jupiter (indeed, praesentem conspicuumque deum, “a present and
+manifest deity,” \emph{Tr.} 2.54).%
+%
+\footnote{ The \emph{valido missi fulminis igne}, “powerful fire of a hurled thunderbolt” (l. 162) in the
+ \emph{Nux} is especially reminiscent of Ovid’s association of Augustus with Jupiter. In \emph{Epistulae ex
+ Ponto} 1.2, for instance, Augustus hurls down lightning bolts upon his subjects (\emph{Pont}. 1.2.126). }
+%
+ He has control over the entire empire, and even over the entire world and heavens—\emph{Caesaris ira mihi
+nocuit}, “Caesar’s anger wrought my ruin,” Ovid tells us, \emph{quem solis ab ortu} / \emph{solis ad occasus
+utraque terra tremit}, “at whom the world trembles alike from sunrise to sunset” (\emph{Pont.}
+1.4.29–30). But Ovid and the nut tree are on the edge of the imperial realm, and while these appeals
+are deliberately flattering, there is the undeniable frustration that these exiled figures are out
+of the emperor’s sight and mind. Ovid rationalises this by imagining that Augustus is simply too
+busy, or Tomis is too far away, for him to trouble himself with Ovid’s plight:
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+ \begin{onehalfspace}
+ nescit enim Caesar, quamvis deus omnia norit,\\
+ \phantom{xx}ultimus hic qua sit condicione locus.\\
+ magna tenent illud rerum molimina numen:\\
+ \phantom{xx}haec est caelesti pectore cura minor.\\
+ \end{onehalfspace}
+ \footnotesize
+ \noindent For Caesar knows not, though a god knows all things, the nature of this remote place. Great
+ undertakings engross his divine mind: this is a matter too small for his godlike heart.
+ \begin{flushright}
+  \emph{Pont}. 1.2.71–74
+ \end{flushright}
+ \smallskip
+\end{adjustwidth}
+
+It is a clever way to avoid confronting the conclusion of the logic that if Ovid is innocent, and
+Caesar is omnipotent, and is moreover a just ruler, then the emperor must have made a mistake in
+banishing Ovid or in failing to recall him. Instead, the blame lies with those who have read Ovid’s
+work to Augustus incorrectly (\emph{Tr.} 2.77–78), and with other, more important affairs which
+overshadow Ovid’s plight in far-off Tomis.
+
+The \emph{Nux} therefore achieves Ovid’s typical exilic appeal to Caesar’s power which
+simultaneously reminds the emperor that he could act, but exculpates him for not having acted
+already. The final plea at the end of the \emph{Nux} makes this appeal a direct one, in what Beck
+\parencite*[152]{beck1965ovid} calls a “tense, emotional conclusion”:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \begin{onehalfspace}
+ Si merui videorque nocens, excidite ferro\\
+ \phantom{xx}nostraque fumosis urite membra focis,\\
+ si merui videorque nocens, imponite flammae,\\
+ \phantom{xx}et liceat miserae dedecus esse semel.\\
+ Si nec cur urar nec cur excidar habetis,\\
+ \phantom{xx}parcite: sic coeptum perficiatis iter.\\
+ \end{onehalfspace}
+ \footnotesize
+ \noindent If I have deserved it and am judged guilty, cut me down with an ax and burn my limbs on smoky
+ hearths; if I have deserved it, and am judged guilty, set me on fire, and let disgrace come to
+ wretched me once and for all. But if you have no cause to burn me or cut me down, spare me: so may
+ you finish the journey you have begun.
+ \begin{flushright}
+  ll. 177–182
+ \end{flushright}
+ \smallskip
+\end{adjustwidth}
+
+It is worth citing these lines at length, if only for the mounting affect of the repeated \emph{si}. The
+conditional is a favoured construction of Ovid’s in the exile poetry, allowing for a great deal of
+plausible deniability while deferring to the emperor. Consider the tortured couplet: \emph{paenitet, o! si
+quid miserorum creditur ulli,} / \emph{paenitet, et facto torqueor ipse meo}, “Oh, I repent! If anything from
+wretched men may be believed, I too repent, I feel the torture of my own deed!” (\emph{Pont.}
+1.1.59–60), one moment of many where \emph{si} consistently qualifies and permeates Ovid’s alleged
+penitence. The \emph{nux}’s final plea is for an end to its suffering, one way or another, and even
+here the structural implication is that it will be found innocent, the first two couplets giving way
+to exoneration. Even the emphasis on being burnt, an obvious punishment for a tree, is reminiscent
+of Ovid’s references to burning both his books and his body.%
+%
+\footnote{ As at \emph{Tr}. 1.7.19–20, where he describes burning the \emph{Metamorphoses} before leaving for
+ Tomis; or at \emph{Tr}. 3.3.59–60, where he hopes that his soul and body are burnt on a funeral pyre. }
+ 
+There are several other parallels which attest to the similarities between the \emph{Nux} and Ovid’s
+exile, which we can only pass over briefly. The \emph{nux} describes how it is dangerous by
+association: although it alone is assaulted, trees near it are caught in the crossfire and therefore
+damaged (ll. 47–56). It explains that \emph{non istis sua facta nocent, vicinia damno est:} / \emph{excipiunt ictu
+saxa repulsa meo}, “it is not their deeds that harm them—their proximity is the source of their
+damage: they receive the stones that strike me and rebound” (ll. 49–50). This chimes with a
+recurring anxiety in Ovid’s exile poetry that his friends in Rome are suffering because they remain
+loyal to him (as at \emph{Pont.} 3.2.9–20, where he describes the danger of proximity in terms of
+lightning strikes and contagious illness). Additionally, both walnut tree and Ovid in exile imagine
+a genealogical relationship between them as father/begetter and their fruit as their children. The
+tree bears the fruit (a phrase referring to both childbirth and a plant’s literal production of
+fruit), and early on in the poem the \emph{nux} devotes several lines to comparing the walnut tree’s
+abundance with female fertility, and its current predicament with human sterility.%
+%
+\footnote{ Indeed, the \emph{nux}’s allusion that \emph{orbaque \dots Palladis arbor erit}, “and the tree of Pallas …
+ will be barren” (l. 28) during a discussion of its troubles bearing fruit brings to mind \emph{Tristia}
+ 3.14.13–14: \emph{Palladis exemplo de me sine matre creata} / \emph{carmina sunt; stirps haec progeniesque mea
+ est} (“My verses were born from me in the manner of Pallas, without a mother; these are my
+ offspring, my family”). See also \emph{Pont}. 3.8.9–14 for a reference to Pallas in close conjunction
+ with a reference to the sterility of the land. }
+%
+ Ovid also imagines his poetry as his children in the exile poetry, a formulation allowing him to
+claim creation where useful but also to distance himself from them, as at \emph{Tr.} 3.14.8–14 when
+he describes the exile’s children (that is, his books) living in the city.
+
+The parallels we have described thus far demonstrate that the \emph{Nux} is an extremely close
+allegory of Ovid’s exile. Beck’s foundational analysis \parencite*{beck1965ovid} makes the case
+persuasively; and his argument has been recently extended by João Victor Leite Melo
+\parencite*{melo2021intertextualidade}, to make a greater case for significant moments of
+intertextuality between the \emph{Nux} and the \emph{Tristia}, finding many close parallels. Melo
+concludes that the \emph{Nux} should be interpreted as an allegory of Ovidian exile, “given that
+several passages seem to recapitulate and require knowledge of several passages from the
+\emph{Tristia} to produce certain effects of meaning.”%
+%
+\footnote{ \textcite[17]{melo2021intertextualidade}: \emph{posto que diversos trechos parecem
+ recapitular e exigir o conhecimento de várias passagens dos Tristia para surtir certos efeitos de
+ sentido.}}
+%
+
+These thematic parallels, which themselves contain some moments of close linguistic similarities,
+are supported by the numerous instances of linguistic echoes between the \emph{Nux} and the exile
+poetry. The most thorough discussion of the linguistic parallels between the accepted Ovidian corpus
+and the \emph{Nux} can be found in \textcite{pulbrook85}, who as well as presenting new evidence
+collates the work of Carl Ganzenmüller \parencite*{ganzenmuller1910elegie} and Giuseppe Baligan
+\parencite*{baligan1955appendix}. Pulbrook’s compiled list of verbal parallels demonstrates that the
+\emph{Nux} has close links to the \emph{Ibis} and \emph{Epistulae ex Ponto} in particular, but also
+to the \emph{Tristia} \parencite[36--37]{pulbrook85}. We provide just a few salient examples here.
+Thus, combining the efforts of Baligan and Ganzenmüller, Pulbrook \parencite*[36]{pulbrook85}
+parallels the following verses:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \begin{onehalfspace}
+ saxa nouos fructus grandine plura petunt (\emph{Nux} l. 132)\\
+ saxaque deuotum grandine plura petant (\emph{Ibis} l. 470)\\
+ saxaque brumali grandine plura subis (\emph{Pont.} 4.7.34)
+ \end{onehalfspace}
+ \vspace{-1px}
+\end{adjustwidth}
+
+And:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \begin{onehalfspace}
+ o ego cum longae uenerunt taedia uitae (\emph{Nux} l. 159)\\
+ sic tibi sint uitae taedia iusta tuae (\emph{Ibis} l. 586)\\
+ haec mihi uerba malae minuerunt taedia uitae (\emph{Pont.} 1.9.31)
+ \end{onehalfspace}
+ \vspace{-1px}
+\end{adjustwidth}
+
+Parallel quotations range from the short and precise (for instance, \emph{nos quoque frugiferum} at
+\emph{Pont.} 2.1.15 and \emph{nos quoque frugiferae} at \emph{Nux} l. 19) to the \emph{Nux}’s use of a favourite phrase
+of Ovid’s. The \emph{Nux} renders this as \emph{atque oculis plagae destinat ante locum}, “and with his [the
+traveller’s] eyes predetermines the spot for his blow” (l. 168). Compare the sentiment twice in
+\emph{Epistulae ex Ponto}: \emph{vixque habet in nobis iam nova plaga locum}, “and there is scarcely space upon me
+now for a new wound” (\emph{Pont.} 2.7.42), and later, \emph{non habet in nobis iam nova plaga locum},
+“there is no space on me now for a new wound” (\emph{Pont.} 4.16.52).
+	
+Additionally, while Lee’s article \parencite*{lee1958} eventually argues contra authenticity, it
+nevertheless begins by endorsing---and even extending!---the parallels identified by Ganzenmüller
+\parencite[458--460]{lee1958}. Lee moreover considers features such as the \emph{hapax legomena} of
+the \emph{Nux}, concluding that “the singletons in the \emph{Nux}, their number and character,
+cannot be used as evidence against Ovidian authorship” \parencite[458]{lee1958}. It is on the
+foundations of these studies into the thematic, allegorical, and linguistic correspondences between
+Ovid’s other exilic work and the \emph{Nux} that we propose to add our stylometric analysis.
+
+\subsection{Dating the \emph{Nux} to Ovid's exile}
+
+The overwhelming affinity between the \emph{Nux} and Ovid’s exile poetry means that if it was
+composed by Ovid, it must have been written after his relegation to Tomis in 8 \textsc{ce}. Pulbrook
+uses the verbal parallelisms to hypothesise that it was composed in 12 \textsc{ce}, certainly after
+\emph{Tristia} 5.5 (itself dated to 12 \textsc{ce}). He further suggests that a “pre-existent longer
+passage of the \emph{Ibis},” which is typically dated to c. 11 \textsc{ce}, “has been condensed into
+a shorter passage\dots in the \emph{Nux},” therefore making the \emph{Nux} postdate the \emph{Ibis}
+\parencite[37]{pulbrook85}. Pulbrook considers the poem’s more complex relationship with the letters
+of the \emph{Epistulae ex Ponto}, and suggests that the \emph{Nux} might have been composed between
+\emph{Epistulae ex Ponto} 1 and 2. The purpose of the present study is not to date the \emph{Nux}
+any more closely than in Ovid’s exilic period (8–17/18 \textsc{ce})—our focus is to situate it in
+Ovid’s exile and argue for Ovidian authorship—and we consider Pulbrook’s suggestion of 12
+\textsc{ce}, or at some point between 12–17/18 \textsc{ce}, reasonable.
+
+\section{The possibility of imitation}
+
+Our argument thus far, that the \emph{Nux} linguistically and thematically echoes Ovid’s exile poetry, does
+not in itself prove that the poem was composed by Ovid. After all, what is there to stop a later
+imitator, whether devious forger or innocent practitioner of \emph{imitatio}, from using the language of
+Ovid’s exile poetry to furnish a new Ovidian poem? This would certainly not be the only instance of
+such a piece of Ovidian exilic writing being composed, from Baudri of Bourgueil’s (c. 1046–1130 \textsc{ce})
+imagined letters between Ovid in exile and a friend in Rome, to the thirteenth-century author of the
+pseudo-Ovidian \emph{De vetula} devising an astrological path for an exiled Ovid to discover Christianity.%
+%
+\footnote{ On Baudri’s letters from “Florus” to “Ovid” and vice versa, see
+ \textcite[96--104]{tilliette98baudri}. A \emph{praefatio} to \emph{De vetula}
+ states that the poem was written by Ovid in exile upon realising that he would not be able to
+ return from exile (see \textcite[136--137]{pfuntner2020appendix}). }
+%
+We know from Ovid himself that he was being imitated in his own time, by one Sabinus writing
+Heroidean replies from the male addressees (Ovid, \emph{Am}. 2.18.27–28). What is more, authors throughout
+antiquity through to the Middle Ages and beyond had the practical tools with which to imitate, given
+the widespread pedagogical practice of \emph{imitatio}, a fundamental building-block of both Roman and
+medieval education.%
+%
+\footnote{ On imitatio, see \textcite{ziolkowski2001}; on its intersections with Roman fakes,
+\textcite{peirano2012rhetoric}; on the format of medieval education, see \textcite{munster2012regimens}. }
+%
+For the schoolboy, learning Latin and learning about the Classical auctores was achieved by
+imitating; the closer the imitation, the better the \emph{imitatio}, and the \emph{Nux}’s close
+linguistic and stylistic ties to Ovid would therefore be evidence of extreme rhetorical
+accomplishment.
+	
+A separate consideration is why later writers would seek to imitate Ovid, and to such a degree. Why
+any writer imitates—or why any writer writes at all—takes the literary critic into the territory of
+authorial intention. Petrarch provides one such motivation in a scathing criticism of \emph{De
+vetula}, commenting that a potential reason for forging Ovid might be to “seek fame for an obscure
+work with the lure of a well-known name” \parencite[67]{bernardo1992petrarch}. Interpolation moreover
+occurs naturally where a lacuna in an important work cries out to be filled, and an admiring reader
+rises to the challenge; it is natural, then, to at least consider the possibility when new Classical
+works are discovered. \emph{Imitatio} could be a reasonable hypothesis for situations such as
+disputed entries in Ovid’s \emph{Heroides}—the case of Sabinus demonstrates this, and the collection
+provides a ready-made and successful framework for the imitator.%
+%
+\footnote{ Indeed, Hexter notes that the \emph{Heroides} would have been attractive texts for the medieval
+ schoolroom, where much medieval \emph{imitatio} occurred: the \emph{Heroides} comprised a “manageable number of
+ tales,” and compared with the lengthy \emph{Metamorphoses}, “as discrete units they were\dots
+ ‘pre-segmented’” \parencite[214]{hexter2002a}}
+%
+
+The \emph{Nux}, however, does not fit these patterns. It is full of Ovidian wit and style, but is
+also strikingly original; we have seen Ovid write himself into heroines and heroes, into the cliché
+elegiac lover of the \emph{Amores}, or into the louche \emph{praeceptor amoris} of the \emph{Ars}, but we
+have never seen him write himself into a tree.%
+%
+\footnote{ Although, as \textcite[459]{lee1958} points out and \textcite[2764]{richmond81} reasserts, “as
+ Ovid saw himself as an \emph{inutilis herba} (\emph{Pont}. 2.1.15)\dots we have some warrant for thinking
+ he could present himself as a tree” (in Richmond’s words), which supports the possibility of
+ imitation under discussion here. }
+%
+Nor does the \emph{Nux} match the metempsychotic reincarnation through authorial inspiration
+described by Colin Burrow where Chaucer is born again in Spenser, Homer in Ennius, or Ovid in
+Shakespeare \parencite[6]{burrow2019}, for what we have is not an Ovidian genius writing about
+Shakespearean concerns, but an Ovidian genius writing about concretely Ovidian ones, in a believably
+Ovidian way.
+	
+The \emph{Nux} was rejected by critics such as Lee on linguistic grounds, and Lee’s polemic
+‘fourteen points’ against authorship have since been challenged. It is no secret, and certainly no
+mark of shame, that literary critics form their views based on myriad points of style—mediated by
+their own personal experience and preferences—before they are forced to support them in print with a
+relative paucity of well-chosen examples. If the examples are incomplete, or if each one may be
+defeated in detail, this should not instantly negate the value of scholarly instinct. Lee’s article
+fits this pattern well. To select only one example, Lee finds that the reference to the story of
+self-castrating beavers (\emph{Nux} ll. 165–66) “reads awkwardly,” although admitting that “it may
+be that the poet\dots intended his line as a witty conceit” \parencite[466]{lee1958}.%
+%
+\footnote{ Beavers were hunted for their testicles, and it was believed that they would, \emph{in
+ extremis}, bite them off and abandon them to the hunter in order to save their lives. The myth was
+ apparently common: see Juv. \emph{Sat}. 12.33–35, and Aesop’s Fable 118 (Perry), which combines
+ interestingly with the Aesopian nature of the \emph{Nux} allegory itself.
+ \textcite[453]{pfuntner2020appendix}, in their notes to the \emph{Nux}, suggest that “Pontic” may refer
+ to Ovid’s exile. }
+%
+ Supporters of Ovidian authorship would agree emphatically with Lee’s very next sentence: “We all
+know though that Ovid was apt to be witty out of season” \parencite[466]{lee1958}. Pulbrook
+bombastically attacks Lee’s ‘fourteen points’—“Lee’s third reason falls\dots Lee’s fourth reason
+falls\dots” \parencite[30]{pulbrook85}—but some of his counterarguments seem as subjective as the
+points he rebuts.
+
+Richmond’s more balanced assessment of the \emph{Nux} \parencite{richmond81} notes some of Lee’s
+points, such as the \emph{Nux}’s use of \emph{aliquando} with the meaning of \emph{nonnumquam},
+which Richmond considers insignificant since the sense is found in prose and the passage in the
+\emph{Nux} may well be corrupt \parencite[2763]{richmond81}. Despite these cautions, Richmond
+ultimately concurs that it is “very improbable, but not quite impossible” \parencite[2767]{richmond81} that
+the work is genuine. Moreover those aspects, drawn from Lee, which reflect on “the \emph{unskilful}
+hand of an imitator” \parencite[p. 2765, our emphasis]{richmond81} raise the problem, discussed later in more
+depth, of conflating authenticity with aesthetic quality. Ovid, speaking purely statistically, must
+have written some lines that were not his best, and indeed if we believe the famous story from
+Seneca the Elder,%
+%
+\footnote{ \dots \emph{rogatus aliquando ab amicis suis, ut tolleret tres uersus, inuicem petiit, ut ipse tres
+ exciperet, in quos nihil illis liceret\dots in utrisque codicillis idem uersus erant} (“\dots he was once
+ asked by his friends if they might remove three lines [from his works] but in turn [Ovid] asked if
+ he could choose three that could not be touched\dots the two lists were the same”). Seneca the Elder,
+ \emph{Con}. 2.2.12. }
+%
+his critics may not share his tastes. Lee, since he accepts the positive philological analysis of
+Ganzenmüller, is forced to defend his view with the idea of an imitator who was able and inclined to
+almost perfectly imitate Ovid’s diction, metre, and themes—and yet who fails in quality by a bare
+but detectable whisper. Lee proposes the idea of \emph{Ovidianus poeta}, who took the subdual of their own
+personality as a source of pride \parencite[469]{lee1958}, citing as precedent the Passenus Paullus
+Propertius known only from Pliny the Younger, \emph{Ep}. 9.22: \emph{in litteris veteres aemulatur exprimit
+reddit}, “in his works he emulates, recreates, and returns the ancients [to us].” The letter,
+however, could be read as simple glowing praise—‘when he writes lyrics he is like Horace reborn’ is
+hardly the kind of phrase that must be taken literally, whether now or then. Once again we are
+forced to wonder whether such anti-egoistic prodigies did or even could exist.
+	
+It is, however, both technically possible and desirable to imitate Ovid, as attested by the
+literature compiled in the \emph{Appendix Ovidiana}. Some imitations do better in cleaving to Ovid’s
+language, style, and biography than others; some imitations try harder than others to be taken
+seriously as genuinely Ovidian. None, however, do as well as the \emph{Nux}. It is our contention that if
+the \emph{Nux} is a later imitation, or an attempt at \emph{imitatio} which became interpolated with the canonical
+Ovidian tradition, it must be the work of an imitator with an astoundingly innate sense for Ovidian
+composition—and moreover, one with an ear for Ovid and Ovid alone, ignoring any other poetic styles
+which may have corrupted the Ovidian nature of the \emph{Nux}’s language and style. The stylometric results
+which we now present demonstrate a level of correspondence which goes beyond what could be
+reasonably or feasibly expected from any later imitator. In terms of language, but especially in
+terms of metrical and poetic style, the \emph{Nux} is Ovidian beyond imitative possibility.
+
+\section{Stylometric analysis}
+
+\subsection{Quantitative analysis in Classics}
+
+Stylometry in general is predicated on the fundamental assumption that individual authors possess a
+unique, and identifiable, style—called the ‘stylome’ by some.%
+%
+\footnote{ The term was coined in \textcite{van2005new}, although
+ the term ‘stylometry’ itself is a century older and due to \textcite{lutoslawski1898principes}. }
+%
+ Since the seminal modern application by Mosteller and Wallace on the Federalist Papers
+\parencite{mosteller_inference_1963}, stylometry writ large has been applied in so many domains and
+on so many languages that its empirical results are undeniable, although views on its cognitive
+underpinnings and on the best areas in which to search for this stylistic signal are continually
+evolving.%
+%
+\footnote{ A good introduction with literature can be found in \textcite[§§
+ 1–2]{kestemont2016authenticating}, noting in particular the general conclusion of §2 that “word
+ unigrams and character $n$-grams represent state of the art feature types in authorship studies.”
+ At the time of writing, the latest proposal in terms of a cognitive linguistic framework that
+ explains individual style is \textcite{nini_aa}. }
+%
+Stylometry, then, is simply the application of modern statistical analysis to quantitative data in
+the search for this unique authorial signal.
+	
+Broadly speaking, Classical Latin philology has always embraced quantitative methods, particularly
+regarding metrical usages. Towards the end of the last century, the field moved to calculation and
+quantification using computational assistance, but multi-variate statistical methods and modern
+techniques like statistical machine-learning are still underemployed.%
+%
+\footnote{ Arithmetic approaches---essentially the comparison of percentages---have often been seen,
+ although they lack what statisticians would call “statistical maturity.” These approaches were even
+ taught to schoolchildren as a way to understand the style of the greats (see
+ \cite{winbolt_latin_1903}). Exhaustive scansion and analysis was painstakingly performed by hand.
+ In 1931, W. F. J. Knight prepared an argument which involved the complete count of all
+ correspondences between metrical ictus and accent in the fourth feet of Vergilian hexameter
+ \parencite{knight_homodyne_1931}. In the latter half of the century, analyses became much more
+ sophisticated. Particularly well known, and for good reason, are \textcite{platnauer_latin_1951} and
+ \textcite{wilkinson_golden_1963}, which carefully combine quantitative analysis with literary
+ interpretation. These approaches were popular as well in the American tradition
+ \parencite{duckworth_horaces_1965,duckworth_vergil_1969} and in Europe
+ \parencite{orlandi1998hexameter,ceccarelli_contributi_2008}. Duckworth in particular, in a string
+ of publications, applied his enormously inventive quantitative metrical ideas to questions of
+ authorship and style, entering an opinion on virtually every open question in Classical Latin
+ verse. Given the proliferation of Latin verse in the Middle Ages, there has naturally been
+ scholarship in medieval studies undertaking quantitative analysis, including analysis of sonic
+ correspondence (see, for instance, \cite[Appendix IIb]{orlandi1998hexameter}), which was
+ traditionally not done for Classical verse.}
+%
+ This perhaps reflects a lack of interdisciplinary collaboration—for modern data-science has become
+a deep specialisation of its own. On the stylometric side, the bulk of existing investigations
+consider lexical units of analysis: in other words, words. Words, however, are well known in
+stylometry to be subject to a wealth of confounding causes: as well as the influence of authorial
+style (which is undoubtedly present), the analyst must consider the effect of genre, register, and
+of course the pragmatic effect of semantic content, since the author’s choice of words is also
+constrained by whatever meaning they intend to make. The authorial signal encoded in the nuances of
+quantitative Latin metre, however, is much more subtle. Of course there are metrical effects that
+make meaning, woven above and below the words themselves, but there are also many components of
+metrical style which are simple authorial fact. Vergil enjoys elisions, whereas Ovid is much less
+fond of them. Ovidian lines are more likely to begin with dactyls. These stylistic preferences are
+(as will be shown) much less subject to the vagaries of genre and subject, and are much more
+revealing of true authorial style. In this article, among other things, we will attempt to
+demonstrate once more the value of the ‘standard’ philological focus on metrical minutiae (in terms
+of revealing authorial style) and in particular the additional benefit offered by up-to-date
+statistical practice.
+
+\subsection{Corpus and general methodology}
+
+The \emph{Nux} is examined against the background of shorter Classical elegy, as well as a selection of
+medieval elegy which predates or is approximate to the earliest extant witnesses to the \emph{Nux}. This
+offers methodological reassurance since, if it produces sensible results for works with secure
+authorship, then there is a \emph{prima facie} expectation (but not a certainty) that the result for the
+\emph{Nux} is reliable. The comparison corpus covers Classical works in elegiac couplets by the key
+Augustan authors Ovid, Propertius, and Tibullus, as well as a few earlier works by Catullus. We use
+works which are at least 20 lines in length, but do not include the very long Ovidian works (such as
+the \emph{Ars} and \emph{Fasti}). The corpus and basic preparation mirror the second author's recently published stylometric
+analysis of the \emph{Heroides} \parencite{nagy_heroides23},%
+%
+\footnote{ In particular, most of the elegiac corpus (for the poetic analysis) is the same as in
+\textcite{nagy_heroides23}, with some new works added as will be described. The methods for phonetic
+transformation and poetic feature extraction are based on the same code (available at
+\url{http://github.com/bnagy/mqdq-parser}), which is more fully described in
+\textcite{nagy_rhyme_2022}.}
+%
+with some new analytical techniques, which are described below. The analysis and results are
+entirely open-source: the full corpus is freely available, and detailed computer code is provided.
+Significant effort has been made to ensure that every result and figure can be reproduced exactly,
+and that the analysis may be easily extended or verified by others.%
+%
+\footnote{ \url{https://github.com/bnagy/nux-paper}. Reproduction information is provided in a series of
+ commented Python notebooks. The analysis once again would not have been possible without the MQDQ
+ digital corpus of poems \parencite{mqdq_2007}. }
+%
+
+As we have discussed above, the earliest extant witnesses of the \emph{Nux} are from the eleventh
+century. While the composition date is typically placed in the first century \textsc{ce}, there may be some
+interest in addressing the possibility (however slight) that the \emph{Nux} might be a medieval
+imitation. Based on some astute suggestions from an anonymous reader, we also include a small number
+of medieval works. Nine elegies each from Baudri of Bourgueil (c. 1046–1130 \textsc{ce}) and Rodulfus
+Tortarius (?1063–post 1122 \textsc{ce})%
+%
+\footnote{ For an overview of Baudri and Rodulfus’ lives and works, see,
+respectively, \textcite[v--xv]{tilliette98baudri}; \textcite[ix-xii]{ogle1933rodulfi}. }
+%
+were scanned using automatic tools and added to our corpus.%
+%
+\footnote{ The medieval poems were metrically scanned with the Pedecerto online scansion tool
+ (\url{https://www.pedecerto.eu/scansioni/scansioni}), downloaded as XML and manually repaired in places.
+ Lines that Pedecerto could not scan were omitted (perhaps a dozen overall). Spelling normalisation
+ was not done; this makes the lexical differences obvious in places to a human, such as \emph{michi} for
+ \emph{mihi} and so on. We are grateful to Martina Paccara from Università di Siena, a specialist in the
+ period, for her assistance in locating clean text of the elegies, and consultation on useful poets
+ for inclusion. }
+%
+Finally, we include the anonymous Ovidian imitation \emph{Pamphilus} (c. 1100 \textsc{ce}), a popular medieval
+elegiac comedy.%
+%
+\footnote{ On \emph{Pamphilus} in the context of Ovidian and pseudo-Ovidian elegies, see
+ \textcite{kretschmer2013love}. }
+%
+ We have chosen these authors and texts as examples of Latin elegiac verse from approximately the
+same time as our earliest witnesses to the \emph{Nux}; our priority was to match works with the
+\emph{Nux} as chronologically closely as possible.%
+%
+\footnote{ While there are other pseudo-Ovidian texts which were attributed to Ovid (whereas the
+ \emph{Pamphilus} seems to have always been taken as an imitation), these date to later than the Nux
+ and \emph{Pamphilus}. What is more, admittance into the genuine Ovidian canon by a medieval
+ audience does not mean that those texts present a more convincing attempt by any metric. Perhaps
+ the most popular pseudo-Ovid, \emph{De vetula}, was accepted in some circles as genuinely Ovidian
+ \parencite[1--3]{robathan1968devetula}; and yet it contains blatantly medieval linguistic
+ anachronisms \parencite[68--69]{mozley1938vetula} and makes little attempt stylistically to be
+ Ovidian (as the poem’s editor Dorothy M. Robathan writes, “the versification is pedestrian; the
+ mode of expression uninspired,” \parencite[21]{robathan1968devetula}, and see her assessment of the
+ poem’s rhetorical figures, vocabulary, prosody, and non-classical constructions, 15–21). }
+%
+ Additionally, Ovid is clearly relevant in all medieval cases: as well as the \emph{Pamphilus} being
+a clear Ovidian imitation, Baudri’s status as “perhaps the most committed Ovidian of the \emph{aetas
+Ovidiana}” \parencite[546]{otter2012renaissances}, is well known; and Rodulfus also knew Ovid
+\parencite[71--72]{ogle1934mediaeval}.
+
+A repeated theme in the current results is that close attention was paid to a small group of
+‘problem’ texts. These are elegiac works which are not ‘typically Ovidian.’ The intention is to
+demonstrate that, with the exception of the \emph{Nux}, the analysis generally supports the
+scholarly status quo. In particular, the texts are the \emph{Ibis}, the \emph{Medicamina faciei
+femineae} (henceforth \emph{Medicamina}) and the \emph{Consolatio ad Liviam} (henceforth
+\emph{Consolatio}). The \emph{Pamphilus} is also included in these comparisons, even though it is by
+no means a credible match. Because the texts differ greatly in length, some are broken into parts so
+that the analysis is always dealing with ‘poems’ of approximately the same size. For the
+\emph{Ibis}, the first 62 lines (essentially a long proem) are separated, and the remainder is
+broken into three equal parts; for the \emph{Consolatio} it is simply broken in thirds. The
+\emph{Medicamina} and the \emph{Nux} are shorter, and are treated as single units. This strategy is
+to ensure that the methods have sufficient statistical power to detect differences where they
+exist—if they cannot detect anything non-Ovidian in the \emph{Consolatio}, then there is no reason
+to suppose they would be able to do so in the case that the \emph{Nux} were non-genuine. If they
+cannot ascribe the \emph{Ibis} and \emph{Medicamina}—both strikingly unusual compared to the bulk of
+the corpus—to Ovid, then attributing the Nux to him may simply be random chance. We have chosen the
+\emph{Consolatio} as our primary (presumed) non-Ovidian stalking horse simply because we consider it
+to be the best existing attempt to imitate Ovid.%
+%
+\footnote{On the \emph{Consolatio ad Liviam} and its transmission, see \textcite{reeve1978tradition,heyworth_20}.}
+%
+ 
+The analysis below is organised into two broad domains: qualitative and quantitative. Qualitative
+methods are more exploratory, and are aimed at interpretability, to ensure that we can expect
+meaningful results when analysing this corpus in terms of these features. Quantitative methods are
+just that—they aim to quantify the degree to which the assorted ‘problem texts’ are (or are not)
+Ovidian. For qualitative analysis, we examine both the lexico-grammatical style (‘words’) and the
+poetic style (metrical features, elision, assonance, and so on: see Tab. \ref{nux:tab:poet_feats}) of
+the entire elegiac corpus using unsupervised clustering.%
+%
+\footnote{ Some may question why we refer to ‘lexico-grammatical’ style instead of simply ‘lexical.’
+ Because we base our analysis on the frequencies of character $n$-grams (small pieces of words, of
+ varying size), the statistics capture a great deal of information about lemmata as well as affixes,
+ so for an inflected language like Latin the authors’ grammatical preferences are influential.
+ Likewise, we refer to ‘poetic’ features rather than prosodic, since they include extended factors
+ such as measures of ‘rhyme,’ and syllabic practices at the clausulae of the pentameter (see Table
+ \ref{nux:tab:poet_feats}, features \texttt{RS}, \texttt{LEO}, and \texttt{PFSD}).}
+%
+For quantitative analysis, we perform a bootstrapping method which statistically compares the style
+of the problem texts (in the same two domains) to the style of Ovid. These results are described
+below.
+
+\begin{table*}
+ \caption{A summary of the features captured by the poetic analysis.}
+ \label{nux:tab:poet_feats}
+ %\par\medskip
+ \centering
+ \begin{tabularx}{\linewidth}{lX}
+ Feature    & Description                                              \\
+ \midrule
+ \texttt{HnSP, PnSP} & Proportion of couplets where foot \emph{n} is a Spondee in either the (H)exameter or (P)entameter.                        \\
+ \texttt{HnCF, PnCF} & Proportion of couplets with Ictus/Accent Conflict in foot \emph{n}.                                \\
+ \texttt{HnDI, PnDI} & \textellipsis Diaeresis in foot \emph{n} (\metricsymbols{_ u u ||} or \metricsymbols{_ _ ||}).                         \\
+ \texttt{HnSC, PnSC} & \textellipsis Strong Caesura (\metricsymbols{_ ||}).                                   \\
+ \texttt{HnWC, PnWC} & \textellipsis Weak Caesura (May only exist in dactylic feet: \metricsymbols{_ u ||}).                           \\
+ \texttt{ELC}  & Average number of elisions per line. Does not include prodelision.                                \\
+ \texttt{LEN}  & The length, in lines, of the entire poem.                                      \\
+ \texttt{RS}   & The average rhyme strength. Measures both the number and strength of rhymes (or other sonic correspondences) whether vertical or horizontal.             \\
+ \texttt{LEO}  & The average number of `leonine' rhymes (rhymes between the words at the central caesura and the end-of-line).                     \\
+ \texttt{PFSD}  & The standard deviation of the length (in syllables) of the final word in the pentameter. Early Ovidian practice (ending every pentameter with a disyllable) would show a \texttt{PFSD} of zero. \\
+ \end{tabularx}
+\end{table*}
+
+The statistical practice of bootstrapping is an important tool in modern descriptive (as opposed to
+inferential) statistics—in other words statistics which aim to quantify the \emph{typicality} of an
+observation, as opposed to identifying or describing causes and effects. In this domain, bootstrap
+statistics are contrasted with distributional statistics, which apply specific mathematical models
+to observational data based on various assumptions (for example, assuming the data is ‘normally
+distributed,’ ‘homoscedastic,’ ‘independent,’ and so forth). Bootstrap statistics are part of a
+family of what are called ‘parameter free’ techniques which make no assumptions about the data, but
+instead use repeated random sampling to collect observations and measure typicality by empirical
+means. These techniques trade some precision for robustness. The style of bootstrapping applied here
+is a ‘regularising’ method which considers many observations where each observation is made on a
+subset of the available features—thus, if measuring the 5000 most-frequent character $n$-grams, each
+observation might consider only 1500 of them (chosen at random), or 15 of the 50 poetic features,
+and so forth. The effect is to reduce the influence of features which may bias the outcome by being
+(by chance) over-represented in the data; this avoids ‘overfitting,’ but again reduces accuracy.
+
+\subsection{Qualitative analysis: Bootstrap Consensus Trees}
+
+Here, we use an unsupervised clustering technique introduced by Maciej Eder called Bootstrap
+Consensus Trees \parencite{eder2017visualization}.%
+%
+\footnote{ As noted above, for complete technical details on this and subsequent figures, or for a
+ more fulsome explanation of the configuration parameters listed in the captions, please consult
+ the accompanying code repository \mbox{\url{https://github.com/bnagy/nux-paper}}. }
+%
+This technique considers the closeness of all the corpus texts to each other, and arranges them in
+2D, also highlighting the strongest relationships between texts. Primarily, the positions and
+relationships convey a great deal of multi-dimensional information simultaneously in an intuitive
+visual format. Secondly, but also crucially, the method can be used as a general check to determine
+how well the texts are separated using the given features—in other words, how different are
+Propertius and Tibullus in aspects such as the way they use language?
+
+\begin{figure}[t]
+  \caption{ Bootstrap Consensus Tree of all works based on character $n$-grams. This captures
+  lexical/grammatical style. Closer works are more similar, thicker lines indicate stronger
+  stylistic affinity between texts. 5000 most-frequent character 5-grams, ‘Nini’ metric, 500
+  iterations bootstrapped at 30\%.}
+ \label{nux:fig:bct_ngrams}
+ \includegraphics[width=\textwidth]{figures/fig1.pdf}
+\end{figure}
+\FloatBarrier
+\subsubsection{Bootstrap Consensus Tree on lexico-grammar}
+
+The lexico-grammatical analysis (Fig. \ref{nux:fig:bct_ngrams}) shows strong clustering by author, but
+also a visible gap between the \emph{Tristia} and \emph{Epistulae ex Ponto}, and the rest of the
+corpus. This is an expected result of the effect of genre. As can be seen, standard Augustan Elegy
+forms a super-cluster overall, although the three main authors retain individual identity within it.
+The statistical noise produced by genre is one of the reasons we have also developed methods to
+analyse purely poetic indicators. For Ovidian works, the \emph{Heroides} cluster as a broad unit
+with strong links between the paired double poems, while the \emph{Amores} are more dispersed. This
+is consistent with the extended period of their composition and probable later revision.%
+%
+\footnote{ On the complex and probably insoluble issues regarding dating and revision, see
+ \textcite[2--4]{davis2023}. Most likely they were begun in the 20s \textsc{bce}, with the three-book revised
+ ‘edition’ that survives to us produced around 1–2 \textsc{ce}. }
+%
+ The Nux is between the double \emph{Heroides} and the \emph{Tristia}/\emph{Epistulae ex Ponto}
+cluster. This seems consistent with the proposed dating, and it should be noted that the \emph{Medicamina},
+considered an early work, clusters with the earlier \emph{Amores}. The \emph{Consolatio} appears at the edge of
+the Ovidian cloud, and we will see later that its lexico-grammatical style is statistically fairly
+Ovidian. The \emph{Ibis}, an outlier in terms of Ovid’s usual style (as Callimachean invective), is in the
+same generally Ovidian fringe as the \emph{Consolatio}. The few elegiac works of Catullus are widely
+scattered due to their varied themes, again demonstrating the confounding effect of genre. Finally,
+the two medieval authors are widely separated from the Classical, and clearly distinguishable from
+each other—however since spelling was not normalised some of this effect will be due to simple
+matters of orthography.
+
+\subsubsection{Bootstrap Consensus Tree on poetics}
+\begin{figure}[t]
+ \caption{ Bootstrap Consensus Tree of all works based on poetic features. 43 individual poetic
+ features are considered for each work (see Tab. \ref{nux:tab:poet_feats}). Closer works are more
+ similar, thicker lines indicate stronger stylistic affinity between texts. Cosine similarity
+ metric, 500 iterations bootstrapped at 30\%.}
+ \label{nux:fig:bct_poetic}
+ \includegraphics[width=0.9\textwidth]{figures/fig2.pdf}
+\end{figure}
+
+The cluster analysis is more effective when applied to poetic features (Fig. \ref{nux:fig:bct_poetic}).
+This is also expected, and has been noted in earlier work \parencite[§ 6.3 and Fig.
+7]{nagy_heroides23}—it seems logical that the authorial signal of Latin elegists can be seen more
+clearly in their pure metrics than when glimpsed dimly behind the competing effects of word-choice
+and genre. In the poetic clustering, Tibullus, Propertius, and Ovid separate very cleanly (although
+not perfectly, since these are poets who knew and interacted with each other and with each other’s
+work). Catullus, too, is now tightly grouped due to his distinctive metrical style. We can see, as
+in earlier work, diachronic differences in the style of Propertius and Ovid, and, again, Ovid’s
+‘early’ (\emph{Amores}, single \emph{Heroides}) and ‘late’ (\emph{Tristia}, \emph{Epistulae ex
+Ponto}, \emph{Ibis}, double \emph{Heroides}) styles, although with a fair amount of overlap. Here,
+the Nux falls exactly where we expect: it lies close to the \emph{Ibis}, the double \emph{Heroides},
+and in the general cloud of depression delineated by the \emph{Tristia} and \emph{Epistulae ex
+Ponto}. The \emph{Medicamina}, as before, lies more in the region of the early works. Now, however
+the \emph{Consolatio} is in an empty gulf of sorts, between Propertius and Ovid, consistent with
+(but not yet evidence of) its metrical difference to genuine Ovidian style. Here, too, we see the
+marked difference in the versification of the medieval authors: they are similar to each other (but
+have their own unique style) but are very different from the Classical authors.
+
+\subsection{Quantitative analysis: Bootstrap Distance Imposters}
+
+Here we adapted and expanded work by Kestemont et al. on a method which is gaining acceptance as a
+‘standard technique’ in computational authorship verification, called General Imposters
+\parencite{kestemont2016authenticating}.%
+%
+\footnote{ We refer here to the specific implementation that was adapted. The basic algorithm for
+ General Imposters was introduced in \textcite{koppel_fundamental_2012}.}
+%
+General Imposters is a quantitative method which works by comparing a question text to a set of
+candidate texts (texts by the proposed author) and a set of imposter texts (texts with similar
+characteristics, but not by the proposed author). Since our updated method is novel, it was
+carefully benchmarked and exposed to peer review in a technical conference setting, now detailed in
+a full paper \parencite{nagy_bdi}. By bootstrapping, the method (henceforth BDI) will show whether the
+question text is statistically closer to the candidate author than to the imposters. If the question
+text is, in fact, by a completely different author (neither the candidate nor one of the imposters)
+then there would be no statistical difference. The modifications to the General Imposters method
+allow us to visualise the distribution of these differences, instead of recording a single summary
+statistic. In the distance distribution plots below, a distribution that significantly straddles
+zero is an unclear match (with some feature subsets it is closer to an imposter, with others it is
+closer to the candidate). If all the distances are positive it is a strong match, and distributions
+centred around greater distances are stronger positive matches.
+
+\subsubsection{Bootstrap Distance Imposters on lexico-grammar}
+
+\begin{figure}
+ \caption{ The distance distributions vs Ovid for five ‘problem’ works based on character $n$-grams.
+ Positive distances are closer to Ovid. The \emph{Ibis} and \emph{Consolatio} are broken into chunks. BDI
+ algorithm, 5000 most-common 3-, 4-, and 5-grams, ‘Nini’ metric, 1000 iterations bootstrapped at
+ 35\%.}
+ \label{nux:fig:bdi_ngrams}
+ \includegraphics[width=\textwidth]{figures/fig3.pdf}
+\end{figure}
+
+On the lexico-grammatical side, the method confirms that each of the problem texts (except
+\emph{Pamphilus}) are fairly Ovidian (Fig. \ref{nux:fig:bdi_ngrams}). Or, rather, it reports that they
+are all significantly more like Ovid than they are like any of the imposters. For the
+lexico-grammatical analysis, because metre was not being considered, we included two hundred random
+hexameter snippets from several other imposter authors, including Vergil, Horace, Silius, Valerius
+Flaccus, Juvenal, and Statius. This gives us a more uniform representation of ‘imposter’ style. What
+does this positive result mean for the non-genuine \emph{Consolatio}? Here the expanded analysis in
+BDI allows us to see more than simply ‘yes or no.’ In fact, the end of the \emph{Ibis} is the worst
+Ovidian match of the problem works, an unsurprising result due to its atypical subject and formulaic
+diction. The \emph{Nux} and the start of the \emph{Ibis} are the best matches, along with the start
+of the \emph{Consolatio}. In short, the author of the \emph{Consolatio} did, in statistical terms, a
+very good job of imitating Ovidian diction. For the \emph{Nux} it simply shows, again, that in terms
+of language, as Kenney would say, \emph{nihil obstat}.%
+%
+\footnote{ “[In questions of positive verification] the most that it is usually realistic to expect
+ is what I have called a verdict of \emph{nihil obstat}: a conclusion that, on balance, a disputed
+ work or passage contains nothing fundamentally inconsistent with its reputed authorship”
+ \parencite[395]{kenney1979two}. }
+%
+There is nothing to suggest that it is not Ovidian.
+
+\begin{figure}
+ \caption{ Bubble plot of the overall match strength (how many of the distances were positive) for
+ each problem work vs each author. Larger and darker bubbles are stronger matches. BDI algorithm,
+ 5000 most-common 3-, 4-, and 5-grams, ‘Nini’ metric, 1000 iterations bootstrapped at 35\%.}
+ \label{nux:fig:bdi_ngrams_bubble}
+ \includegraphics[width=\textwidth]{figures/fig4.pdf}
+\end{figure}
+
+A further consideration is that the BDI distances need not sum to one—a work may display some
+similarity to several candidates, essentially to read as a ‘pastiche’ of different styles. Some of
+the problem texts are very pure, in that they match Ovid, and only Ovid, very strongly. In Fig.
+\ref{nux:fig:bdi_ngrams_bubble} this is visible in a notable way. The works with pure matches to Ovid
+are the \emph{Nux}, the start of the \emph{Consolatio}, and the start of the \emph{Ibis}. The
+\emph{Pamphilus}, while showing Ovidian echoes, also matches several other authors to some degree
+(this could be an indication of influence, or it could be simple coincidence). In the later sections
+of the \emph{Consolatio} we see also some similarity to the first-century poets, and it is tempting
+to view this as further support of the proposed date of the poem. Additionally, the central section
+of the \emph{Consolatio} shows a strong echo of Vergil, perhaps from a poet who studied him as a
+foundation. In support of this idea, one of the metrical ‘flaws’ in the \emph{Consolatio} in terms
+of Ovidian technique is a much greater use of elision, a device that would certainly be consistent
+with Vergilian versification.%
+%
+\footnote{ This is analysed in slightly more depth in one of the supplementary code notebooks, but
+ not only is this far outside the scope of this paper, the effect is evident enough to be
+ interesting but not yet solid enough to use as a basis for a claim. }
+%
+ 
+
+\subsubsection{Bootstrap Distace Imposters on poetics}
+
+\begin{figure}
+ \caption{ The distance distributions vs Ovid for five ‘problem’ works based on 43 poetic features
+ (see Tab. \ref{nux:tab:poet_feats}). Positive distances are closer to Ovid. The \emph{Ibis} and
+ \emph{Consolatio} are broken into chunks. BDI algorithm, ‘Ružička’ metric, 500 iterations
+ bootstrapped at 35\%.}
+ \label{nux:fig:bdi_poetics}
+ \includegraphics[width=\textwidth]{figures/fig5.pdf}
+\end{figure}
+
+The results of the poetic analysis are more revealing (Fig. \ref{nux:fig:bdi_poetics}). Here, all of the
+problem works are solidly Ovidian except for the \emph{Consolatio} and the \emph{Pamphilus}. The
+uncertainty of the method can be seen both by the ‘spread’ of the distribution, and by how much of
+the result curve lies to the left of the zero line (this shows how often the random feature
+bootstrapping resulted in the candidate being not the best match). For the \emph{Nux} the
+uncertainty is essentially zero. For the last section of the \emph{Ibis} (the most metrically
+unusual of the Ovidian works) the uncertainty is approximately 2.6\%. However, the \emph{Consolatio}
+ranges from 5.6–29\%, clearly different to the undisputed works and the \emph{Nux}. The statistical
+interpretation of the results is that the most likely scenario is ‘none of the above’ (not by Ovid,
+nor by any of the imposter authors). The \emph{Pamphilus} also significantly straddles the zero
+line, once again showing that it is neither Ovidian nor by any of the imposter candidates. Here, we
+see clearly that the poetic bootstrap analysis can distinguish \emph{imitatio} or forgery from
+genuine Ovidian works, even in the case of very good imitations. Of course this is not
+proof-positive that the \emph{Nux} is genuine: however, it does tell us that if it is an imitation
+then it is, both in terms of Ovidian language and in terms of Ovidian metrics, a much better
+imitation than the \emph{Consolatio}, which convinced scholars until the twentieth century.
+
+\subsection{Summary of stylometric analysis}
+
+The \emph{Nux} is entirely Ovidian, particularly in its poetic (metrical and so on) style. Moreover, it is
+consistent with late-Ovidian metrics more so than early, which fits its presumed exilic composition.
+The additional consideration of medieval elegiac authors is not exhaustive but indicates clearly
+that even consciously classicising medieval authors are very different, statistically, and we see no
+reason to challenge the consensus view that, even if not Ovidian, the \emph{Nux} was composed in the first
+century \textsc{ce}. The \emph{Medicamina}, another poem which is atypical for Ovid, is correctly identified as more
+consistent with earlier style. For comparison, we included the \emph{Consolatio} in our analysis, which is
+now accepted to be a first-century \textsc{ce} imitation, but has in its history been considered genuine. The
+\emph{Consolatio} is correctly identified as being non-Ovidian—in other words the methods are able to
+distinguish between good imitation and genuine Ovid. This does not rule out the (faint) possibility
+that the \emph{Nux} is simply better imitation, but this, according to logic, can never be eliminated.
+
+Finally, it is worth noting that another benefit of metrical analysis is that the relatively small
+number of features renders it amenable to interpretation. We applied a method which isolates the
+metrical features that are the most statistically important contributors to the stylistic
+difference.%
+%
+\footnote{ We use the Mahalanobis distance, a well-known statistical method, and decompose the
+ individual components of the distance; the decomposition technique was introduced in
+ \textcite[1007--1008]{nagy_metre_21}. }
+%
+In the case of the \emph{Consolatio}, the difference is predominantly seen in three features:
+the frequencies of the strong 3rd foot, and weak 4th foot caesurae in the hexameter, and the overall
+number of elisions. The author of the \emph{Consolatio} is much more prone to elision than Ovid, and less
+punctilious about the central caesura in the hexameter line of the elegiac couplet. In the case of
+the weak 4th foot caesura, the \emph{Consolatio}-author uses it much more often.%
+%
+\footnote{ The two counts are related. To balance a hexameter line, if the ‘standard’ 3rd foot
+ strong caesura is omitted it is common to compensate with a weak caesura in the 2nd and 4th feet.
+ The statistical method already compensates for this correlation. }
+%
+We pause here to provide some comparisons. The \emph{Consolatio} shows an average elision rate of
+0.24, approximately one per four lines. Ovid, in his elegiac work, does not exceed one per ten lines
+as a long-term average (\emph{Amores} 0.092, \emph{Epistulae ex Ponto} 0.078, \emph{Heroides} 0.091,
+\emph{Nux} 0.082). To compare, Propertius also averages 0.24, while Tibullus is more like Ovid at
+0.11. Given Ovid’s consistency in his elegiac style, the elision style in the \emph{Consolatio}
+seems intuitively (as well as statistically) suspicious.%
+%
+\footnote{ Literary analysts (cite[2773]{richmond81}; \cite[224]{heyworth_20}) also note that the
+ elisions occur in atypical positions and are unusually harsh in the vowels they elide. This is not
+ yet considered by the stylometric analysis. }
+%
+The other anomaly in the \emph{Consolatio} is the 3rd foot strong caesura in the hexameter. Ovid is
+punctilious about this important structural feature, becoming even more so in his later works
+(\emph{Amores} 0.93, \emph{Heroides} 0.92, \emph{Epistulae ex Ponto} 0.96, \emph{Tristia} 0.96, \emph{Nux} 0.92),
+whereas the \emph{Consolatio} averages only 0.86. The net difference may not seem convincing, but
+again given Ovid’s career-spanning reliability, this is statistically compelling. In fact, these
+metrical discrepancies are well known, although they were identified by our algorithm without any
+prompting. S. J. Heyworth, reprising in part Maurice Platnauer, identifies essentially the same
+problems, although he assigns them different evidentiary weights \parencite[224]{heyworth_20}. This
+demonstrates an important point. Our quantitative metrical analysis is not fundamentally different
+from long-established methods in Classical philology; it simply approaches the analysis with more
+sophisticated techniques. For the \emph{Nux}, in terms of poetic features, in every feature that we
+measure, the frequency observed in the \emph{Nux} is statistically consistent with Ovidian style.
+
+\section{Conclusion}
+
+Our conclusions consist of several key reflections which consider: why does our proposal for
+re-introducing the \emph{Nux} into the genuinely Ovidian canon matter? We turn first to the implications
+for Ovidian scholarship, and how our understanding of Ovid and his works are reconfigured in the
+light of such a change. This is followed by a discussion of how the \emph{Nux} might sit differently as a
+genuine text now, in comparison with previous reception and scholarly opinion. Finally, we reaffirm
+the value of stylometry and the importance of the \emph{Nux} in the Ovidian biography and bibliography.
+
+\subsection{The implications of considering the \emph{Nux} a genuinely Ovidian poem}
+
+Based on the substantial new evidence, and given the general ambivalence of the case contra, this
+study suggests that the \emph{Nux} should, \emph{prima facie}, be considered genuine. This reassimilation of the
+\emph{Nux} into the Ovidian canon would have significant implications, and would matter a great deal to
+Ovidian and therefore Classical studies. We would be impelled to reassess our understanding of who
+Ovid was, in his own life and works and to his immediate and future readers; and we would have to
+reconsider Ovid’s ‘essence,’ or rather what it means to be Ovidian. To articulate this shifting
+sense of \emph{Ovidianness} we may turn to Erasmus, in an important moment in the \emph{Nux}’s reception history.
+Having written a commentary on the \emph{Nux} for the fifteen-year-old John More (son of Thomas More),
+Erasmus writes to John (our emphasis):	
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+ \begin{onehalfspace}
+ ne pro xeniolis uestris, ne pro tot amicis Epistolis nihil omnino uidear reponere, suauissime
+ Joannes, mitto Nucem. ne sperne munusculum, \emph{sane quam elegantem, nimirum Ouidianam}\dots tibi, mi
+ Ioannes, persuasum esse uelim, praeclarum artificem ubique sui similem esse, seu colossum fingat seu
+ semipedalem statuam, siue Iouem pingat siue Thersiten, siue aeri uulgar ique saxo insculpat imaginem
+ siue gemmis aut auro, nisi quod in materia uili minutaque maior est artis admiratio. \emph{laudata est
+ Nasonis Medea, sed uidebis et in Nuce Nasonem esse.}\\
+ \end{onehalfspace}
+ \footnotesize
+
+ \noindent My dear friend John, I should not like to appear totally unresponsive to your gifts and many
+ friendly letters, so I am sending you a nut-tree! Please do not refuse this small gift—\emph{it is really
+ quite elegant and very Ovidian}\dots I should like you, John, to accept the idea that an outstanding
+ artist always performs consistently, whether he is making a Colossus or a six-inch statuette,
+ whether it is Jupiter that he is painting or Thersites, whether he is sculpting in bronze and
+ ordinary stone or in gold and jewels: except for the fact that there is greater respect for his
+ artistic skill when he is working in miniature or with cheap material. \emph{Ovid’s Medea has been
+ praised, but you will see that he is no less Ovid in his Nux.}%
+ %
+ \footnote{ Erasmus, \emph{Epist}. 1402. Text and translation in \textcite[264]{mcgowan2020nux}. We are grateful
+ to Matthew McGowan for fruitful discussions on the \emph{Nux} throughout the process of writing
+ this article. }
+ %
+ \smallskip
+\end{adjustwidth}
+
+There is no doubt in Erasmus’ mind as to the \emph{Nux}’s authenticity. As Matthew McGowan notes in his
+erudite reading of this letter, “it is an obvious and important starting point that the \emph{Nux} was
+composed by Ovid” \parencite[265]{mcgowan2020nux}. Why, then, does the work need to be emphasised as both
+\emph{elegantem} and \emph{nimirum Ouidianam} (the latter meaning “by/belonging to Ovid” rather than “of an
+Ovidian quality”)?%
+%
+\footnote{ \textcite[p. 264 n. 7]{mcgowan2020nux}, follows \textcite[126]{rigg1989commentary} in understanding
+ \emph{nimirum Ouidianam} as “by Ovid” and not “of an Ovidian quality,” adding that the adjective
+ \emph{Ouidianus} always means “belonging to Ovid” in the \emph{corpus Erasmianum}. }
+%
+And why cite the \emph{Medea} as a comparison of the Naso-ness of the \emph{Nux}, a work already
+lost by early modernity and thus unreadable for both Erasmus and More? There is clearly a blend of
+aesthetic appreciation and emphatic authorial attribution here, mixed with some sense of an
+essential Ovidian quality. A. G. Rigg and in turn McGowan note that Quintilian’s greatest praise of
+Ovid’s \emph{Medea} was that it was restrained and controlled, and that the rhetorician Quintilian’s
+\emph{Institutio oratoria} elucidates for Erasmus “the rhetorical character of the \emph{Nux}”
+\parencite[265]{mcgowan2020nux}. Elegance, erudition, restraint, rhetorical quality: these are the
+essential Ovidian qualities of the \emph{Nux}, and thus who Ovid is, in his entirety, changes for
+Erasmus according to his understanding of the \emph{Nux} (and of the \emph{Medea}). So too would our
+understanding of Ovid shift by (re-)accommodating the \emph{Nux} within the Ovidian canon.
+	
+That assessment \emph{sed uidebis et in Nuce Nasonem esse} asserts that who Naso is may be found in the
+\emph{Nux}. But rather than implying that all of Naso can be discerned from the poem, the comparison
+with the \emph{Medea} suggests that a different, but nevertheless quintessentially Ovidian, quality may be
+found therein. Erasmus compellingly argues that an artist can perform consistently regardless of
+scale, form, medium, or material. This may better explain why the \emph{Medea} is mentioned, since it is a
+dramatic tragedy, which if it had survived would attest to something unique in the Ovidian corpus,
+much like the \emph{Ibis}, \emph{Fasti}, \emph{Medicamina}—and \emph{Nux}. Consistency can be found in diversity, Erasmus
+says, and Ovid is capable of diversity to the highest degree of quality. Thus Erasmus’ point that
+Ovid is Ovid in both a unique tragedy and unique Aesopian allegory attests to his belief in a
+consistent authorial style despite formal heterogeneity. The sentiment is strikingly similar to
+modern expressions of authorial identity. A prerequisite for imitating is a belief that an author or
+an artist has a fundamental style which can be imitated; stylometry is built on the concept of the
+‘stylome,’ that unique and identifiable style which each author possesses. Erasmus is emphasising
+that the \emph{Nux} fits into Ovid’s pattern of heterogeneity even as it demonstrates clear
+similarities with the Ovidian style and corpus—an argument for authenticity before there was a need
+for such an argument.
+
+Aside from a more heterogenous Ovid, what else could be gained by reappraising Ovid’s life and works
+in the light of a genuinely Ovidian \emph{Nux}? Our understanding of Ovidian intertextuality would
+be enriched by a new interlocutor in the corpus, and the field would gain fresh insight into the
+Ovidian biography.%
+%
+\footnote{ Ovid’s penchant for intertextuality and autoreferentiality across his poetry has been
+ well noted in scholarship. A recent and relevant example concerning Ovidian intertextuality in the
+ exile poetry is \textcite{franklinos2022ovid}. }
+%
+When considered genuine, the \emph{Nux} provides real insight into a mode of Ovid during his exile,
+one with similar concerns and approaches but in a new form. The similarities embed it in the exilic
+corpus, particularly in the way that the exilic poems, in their urgent desire to be recalled back to
+Rome, tread a fine line between humility towards imperial power, and a defiant defence of Ovid’s
+erotic output and a resistance to any capitulation of Ovid’s status as genius. The \emph{Nux} is a
+new way to prove Ovid’s genius—he could, in fact, still write \emph{prosopopoeia}, but the focus of
+this new form remains Augustus’ power and Ovid’s suffering. One is reminded of Ovid admitting (or
+surreptitiously boasting) that he has written of Caesar’s renown in the Getic tongue, bringing his
+fame to new audiences (\emph{Pont}. 4.13.17–38), having written earlier (\emph{Tr}. 5.12.58) that he
+has learned to speak Getic and Sarmatian. He is, in this configuration, a missionary spreading the
+word of Rome to the furthest bounds of the empire, but even this is bound up as evidence of Ovid’s
+skill and genius as a poet.
+
+The inclusion of the \emph{Nux} also has implications for how we understand the psychology of Ovid
+in exile, and more broadly understanding the Ovidian life and biography. The \emph{Nux} is a standalone
+poem in terms of its form, as we have noted, despite which Ovid voices the same concerns as those
+found primarily in the \emph{Tristia} and \emph{Epistulae ex Ponto}. We know that Ovid’s letters from exile did
+not produce the result which he so desired. Is the \emph{Nux}, then, something that Ovid tried after years
+of sending letters in exile, when he began to perceive that an imperial pardon was not forthcoming?
+Our understanding shifts to recognising Ovid as a poet who changed over the decade of his
+relegation, \emph{contra} the assertions that the exile poetry is monotonous and unchanging.%
+%
+\footnote{
+ See, for instance, \textcite[360]{wilkinson_55}; \textcite[186]{dickinson1973}.
+}
+%
+If, as mentioned above, the double \emph{Heroides} are also accepted as exilic works, then we must now
+imagine a poet who, despite his protestations, retained much more of his versatility, vibrancy, and
+power than has been traditionally acknowledged.
+
+\subsection{The aesthetic and the authentic}
+
+Throughout the majority of its reception history, the \emph{Nux} was considered genuinely Ovidian,
+and what is more, it was considered \emph{good}. ‘Good’ bears, and has borne, many meanings for the
+\emph{Nux}. In the Middle Ages, the poem’s goodness came in the form of its ethical credentials and
+pedagogic uses, making it a ‘good’ Ovidian text amongst many ‘bad’ examples. Take the example of
+Conrad of Hirsau (c. 1070–c. 1150 \textsc{ce}), writing strikingly soon after the creation of the Oxford and
+Florentine manuscripts in his \emph{Dialogus super auctores}:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+ \begin{onehalfspace}
+ D[iscipulus]: Cur ovidianis libris Christi tyrunculus docile summittat ingenium, in quibus etsi
+ potest aurum in stercore inveniri, querentem tamen polluit ipse fetor adiacens auro, licet
+ avidum auri?\\
+
+ \noindent[Magister]: Rationabili spiritu duceris mentem avertens ab errore falsitatis, quia etsi auctor
+ Ovidius idem in quibusdam opusculis suis, id est Fastorum, De Ponto, De nuce et in aliis
+ utcumque tolerandus esset, quis eum de amore croccitantem, in diversis epistolis turpiter
+ evagantem, si sanum sapiat, toleret?%
+ %
+ \footnote{Text in \textcite[114]{huygens1970}.}
+ %
+  \\
+ \end{onehalfspace}
+ \footnotesize
+ \noindent Pupil: Why should the young recruit in Christ’s army subject his impressionable mind to
+ the writing of Ovid, in which even though gold can be found among the dung, yet the foulness that
+ clings to the gold defiles the seeker, even though it is the gold he is after?\\
+
+ \noindent Teacher: Your aversion to the error of falsehood is grounded in good sense. Even though some of
+ the writing of that same author Ovid might have been tolerated up to a point, namely the \emph{Fasti},
+ \emph{The Letters from Pontus}, \emph{The Nut}, and some others; who in his right mind would endure him croaking
+ about love, and his base deviations in different letters?%
+ %
+ \footnote{Translation in \textcite[56]{minnis1991}.}
+ %
+ \smallskip
+\end{adjustwidth}
+
+In the delicate balance struck by medieval commentators, teachers, and authors between condemning
+Ovid’s immorality and nevertheless continuing to read his works, the \emph{Nux} is a welcome example of a
+‘good’ Ovidian work.%
+%
+\footnote{ In the twelfth century Alexander Neckham similarly divided up Ovid’s works, recommending
+ to his students Ovid’s \emph{Metamorphoses} and elegies, but discouraging reading of the
+ \emph{Amores}, \emph{Ars}, and to a lesser extent the \emph{Fasti}. See the text in
+ \textcite[269--270]{hunt1991teaching}; translation in \textcite[537]{copeland2009}. }
+%
+It is edifying and pedagogically useful. Like the rest of the exile poetry—Conrad also cites the
+example of the \emph{Epistulae ex Ponto}—the \emph{Nux} is an ethical text (\emph{ethicae
+subponitur}, as a medieval \emph{accessus} would categorise it). In the poem we have the exilic
+Ovid, a poet who has nominally turned away from the immorality of the \emph{Ars}, has been punished
+for his crimes, and is serving penance. Moreover, Conrad is specifically writing the \emph{Dialogus}
+as a conversation between a master and a pupil, and the \emph{Nux} was indeed used in the scholastic
+and pedagogical spheres. As shown by its placement amongst texts on the medieval curriculum in
+Oxford Auct. MS F.2.14, the \emph{Nux} was ‘good’ because it was edifying and could be used to
+teach. Robert Black provides the Italian example of the professor of \emph{dictamen} Bene da Firenze
+(d. before 1242 \textsc{ce}), who cites the \emph{Nux} and its first couplet as an example of
+\emph{prosopopoeia} for the medieval student \parencite[124]{black2011ovid}. The poem’s suitability
+for the schoolroom continued into the Early Modern period, during which Erasmus wrote the commentary
+discussed above.
+
+By the debates of the twentieth century, the poem’s value was in its aesthetic quality, and this was
+firmly bound up in questions of its authenticity, whether the author believed the \emph{Nux} to be
+genuinely Ovidian or not. In a talk given by J. Willis in 1984 on the authenticity of Juvenalian
+fragments, Willis concluded that the fragments “are so good that we cannot avoid the conclusion that
+they are Juvenalian.” This phrasing inspired Pulbrook, in his edition of the \emph{Nux} which fiercely
+argues for Ovidian authenticity, to declare that:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+\dots my ascription of the \emph{Nux} to Ovid on the title-page of this edition follows as the consequence of
+ my belief that \emph{the poem}, after analysis, \emph{is so good} that I cannot avoid the conclusion that it is
+ by Ovid. 
+\begin{flushright}
+  \textcite[p. 35, our italics]{pulbrook85}
+\end{flushright}
+\smallskip
+\end{adjustwidth}
+
+‘Good’ here does not refer to how close the text comes to the style of the author at hand, nor is it
+commenting on its possible moral or pedagogical value. The ‘good’ text is the one which is worthy of
+the author on aesthetic grounds, and thus aesthetics precede authentication. Hence Lee struggles to
+reconcile the \emph{Nux}’s aesthetic quality with the possibility that it is not genuine, praising
+the poem’s “plaintive charm and an easy elegance \emph{not altogether unworthy of the master’s hand}”
+\parencite[p. 457, our emphasis]{lee1958}. Tarrant’s overview of the poem’s textual transmission takes
+care to open with the statement that it is “the most accomplished of pseudo-Ovidian poems”
+\parencite[285]{tarrant_trans_nux}. And Richmond is carefully agnostic on the question of
+authorship, but his comments nevertheless have a touch of aesthetic assessment: “It is hard to
+demonstrate that Ovid could not have written the \emph{Nux},” he writes. “However, it seems to lack
+the stamp of Ovid’s personality and his sure artistic touch, and I find it hard to accept it as his
+work” \parencite[468--469]{richmond2002manuscript}.
+
+Richmond’s earlier comments on the authorship of the \emph{Nux} take us somewhere between aesthetics and
+authorial style. His work on the poem some twenty years prior to the above took the differing view
+that the \emph{Nux} bears Ovidian hallmarks, and attaches both the aesthetic successes and aesthetic
+shortfalls of the \emph{Nux} to Ovid’s style:
+
+\begin{adjustwidth}{0.12\linewidth}{0.12\linewidth}
+ %\footnotesize
+ \smallskip
+ Like the language, the style of the \emph{‘Nux’} is quite in the manner of Ovid. It would be idle to
+ pretend that it is a perfect example of Ovidian brilliance, but it is clever, polished and vivid,
+ and shows the energy typical of Ovid. Even the faults of the piece---triviality, frivolity,
+ diffuseness, repetitiveness, and excessive cleverness are by no means rare in Ovid. 
+ \begin{flushright}
+  \textcite[2763]{richmond81}
+ \end{flushright}
+ \smallskip
+\end{adjustwidth}
+
+The field of authenticity studies is accustomed to the paradigm we have sketched; the question of
+whether a not a disputed text was actually composed by its attributed, usually canonical, author,
+has been insuperably connected with an impulse to connect ‘good’ texts with the canon and to expel
+‘bad’ ones. Richmond’s 1981 assessment is innovative in connecting a mixed work with the triumphs
+and flaws of a particular author, but nevertheless links the aesthetic and the authentic.
+
+Our central proposition is that the \emph{Nux} is a genuinely Ovidian voice. In light of the above,
+in proposing to reintroduce the \emph{Nux} to the Ovidian canon we seek also to separate the
+question of authorship from its aesthetic quality. The poem is Ovidian \emph{despite}, or perhaps
+better \emph{alongside}, any aesthetic qualities it has, where a core assumption throughout the
+poem’s reception history has been that such aesthetic qualities are intrinsic to the question of
+authenticity.
+
+\subsection{The précis of stylometry and concluding thoughts}
+
+The stylometric methods deployed in this paper demonstrate that computational analysis is a highly
+useful tool for longstanding questions of authorship in Classical scholarship. Overall, based on the
+example of the \emph{Consolatio}, it should be assumed that a skilled imitator could plausibly
+‘fool’ the methods used here in terms of lexico-grammatical analysis, even though the analysis
+showed that the \emph{Consolatio} is a worse match than the \emph{Nux}. In terms of fooling the
+poetic analysis, it seems much less likely. The poetic features demonstrably ‘see’ very fine
+differences between the Augustan elegists, even making visible their changes in style over time. We
+can see that a minor variation in even one aspect—slightly too few caesurae here, a couple of
+elisions too many there—are obvious and telling differences to the statistical techniques. In other
+words, the combination of both techniques is generally accurate in terms of correctly assigning
+authorship, and powerful in terms of detecting small, yet significant, stylistic differences, where
+they exist. The fact that non-Ovidian authorship of the \emph{Nux} is unsupportable with this
+combination of methods should be taken as significant new evidence in terms of its genuineness.
+There are no known forgeries or imitations of Ovid which are remotely as credible as the \emph{Nux},
+in theme, in language, in general Ovidian verisimilitude, and now also in stylometric terms. We
+therefore conclude that the \emph{Nux} likely is by Ovid.
+
+In proposing this, we do not wish to reassert the ‘good means genuine’ paradigm. It is not its
+aesthetic qualities that make it Ovidian: its stylistic and linguistic affinities with Ovid’s
+authorial imprint, as confirmed by new stylometric analysis, make it Ovidian. There are clear issues
+in conflating perceived, and often subjective, quality with genuineness, and therefore we aim to
+reframe the conversation surrounding the authenticity of the \emph{Nux}.
+
+Where we are in agreement with the scholars who have gone before us, all with disparate opinions on
+the authenticity of the \emph{Nux}, is on the continued importance of authentication studies. It matters
+whether the \emph{Nux} is by Ovid, and further it matters that readers have cared about the question of its
+authenticity. Stylometry and computational methods have much to offer literary studies. Bringing the
+question of authenticity to the fore need not downgrade consideration of the aesthetic, and there is
+certainly more work to be done on the \emph{Nux} beyond its authorship.%
+%
+\footnote{
+ Such work has been published during this article’s development, such as \textcite{ohearn2023nocet}.
+}
+%
+We hope that continued attention to the poem, whether from the perspective of attribution studies or
+otherwise, provides ever more nuanced understanding of a poem which has been largely neglected in
+modern scholarship. But, further, we hope that this enlarges our view of Ovid the poet—the addition
+of this highly original work to Ovid’s exilic corpus must challenge existing views about the
+quantity, quality, and variety of works he was producing in the final phase of his life and career.
+
+%%%%%%%%%%%%% Bibliography %%%%%%%%%%%%%%
+\clearpage
+\printbibliography
+\clearpage
+
+% %%%%%%%%%%%% Supplementary Figures %%%%%%%%%%%%
+% %\clearpage
+
+%%%%%%%%%%%%%%%% End %%%%%%%%%%%%%%%%
+%\end{multicols} % Method B for two-column formatting (doesn't play well with line numbers), comment out if using method A
+\end{document}

@@ -1,0 +1,40 @@
+% so each chapter can be an article file
+\usepackage{subfiles}
+\usepackage{array,multirow}
+\usepackage{adjustbox}
+\usepackage{changepage}
+\usepackage{tabularx}
+\usepackage{metrix}
+\usepackage{newfloat}
+%% Subfigures
+\usepackage{subfig} % newer than subfigure
+\DeclareFloatingEnvironment[name={Supplementary Figure}]{suppfigure}
+\usepackage{placeins} % for FloatBarrier
+% nice hanging margin for footnotes
+\usepackage[hang]{footmisc}
+\setlength{\footnotemargin}{10px}
+
+\usepackage{booktabs} % enables reference bookstyle tables
+\usepackage[format=plain, labelfont=bf, singlelinecheck=off]{caption}
+\usepackage{subcaption} % enables use multiple figures in a figure
+\captionsetup{compatibility=false}
+\usepackage{enumitem} % allows customization of enumeration and itemize environment
+\usepackage{placeins} % provides FloatBarrier
+\usepackage{verbatim}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{doi}
+% couldn't work out how to get the DOI text in small caps using this macro and it's only used once,
+% so we just set it manually where it's used.
+\renewcommand\doitext{}
+% for email envelope glyph
+\usepackage{marvosym}
+% filler page for openright should be blank
+\usepackage[cleardoublepage=empty]{scrextend}
+% alpha numbers for appendices
+\renewcommand{\appendix}{%
+  \par
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{\thechapter.\Alph{section}}%
+}

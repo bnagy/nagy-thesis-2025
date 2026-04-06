@@ -1,0 +1,31 @@
+\usepackage{csquotes} % for language-dependent quotes in biblatex
+
+\usepackage[
+	backend=biber,
+	citestyle=authoryear,
+	uniquename=false,
+	style=authoryear,
+  date=year,
+	maxbibnames=5
+	]{biblatex}
+\addbibresource{thesis.bib}
+
+% Override the default biblatex heading so bibliographies render as sections,
+% not chapters.  This avoids \chapter*'s \cleardoublepage (triggered by openright)
+% while keeping correct running heads.
+\defbibheading{bibliography}[\bibname]{%
+  \section*{#1}%
+  \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+}
+
+% kill certain fields from .bib entries
+\DeclareSourcemap{
+  \maps[datatype=bibtex, overwrite]{
+    \map{
+      \step[fieldset=address, null]
+      \step[fieldset=location, null]
+      \step[fieldset=urldate, null]
+    }
+  }
+}
+
